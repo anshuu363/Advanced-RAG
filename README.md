@@ -1,0 +1,72 @@
+# Advanced RAG: Adaptive Retrieval with Self-Correction
+
+A retrieval-augmented generation system that goes beyond "embed, search, generate". It:
+
+- parses documents while keeping their structure (sections, tables, pages),
+- retrieves with hybrid dense + keyword search, then reranks the results,
+- breaks complex questions into smaller ones and routes each query by intent,
+- **checks whether the retrieved evidence is enough** and searches again if it isn't,
+- **checks each claim in its draft answer** against the evidence, then revises it or declines to answer,
+- cites every important statement back to its source document, section and page,
+- is evaluated systematically, with an ablation table showing what each component adds.
+
+> Status: **Phase 0 (Foundations) complete.** See the roadmap below and
+> [`docs/Implementation_Report.pdf`](docs/Implementation_Report.pdf) for detailed notes on each phase.
+
+## Roadmap
+
+| Phase | Scope | Status |
+|---|---|---|
+| 0 | Foundations: data models, interfaces, config, tracing, cost/budget guard, CI | ✅ |
+| 1 | Structure-aware document ingestion and chunking strategies | ⏳ |
+| 2 | Hybrid retrieval (dense + BM25, RRF fusion, cross-encoder reranking) | ⏳ |
+| 3 | Evaluation harness (HotpotQA subset + arXiv corpus, retrieval metrics) | ⏳ |
+| 4 | Query understanding (routing, rewriting, decomposition, HyDE) | ⏳ |
+| 5 | Grounded generation with citations | ⏳ |
+| 6 | Adaptive retrieval and self-correction (evidence grading, claim verification) | ⏳ |
+| 7 | Efficiency (caching, async, latency/cost tracking) | ⏳ |
+| 8 | End-to-end evaluation and ablations | ⏳ |
+| 9 | API and UI | ⏳ |
+
+## Architecture principles
+
+- **Interfaces first.** Every swappable stage (parser, chunker, embedder, retriever, reranker,
+  LLM) is a `Protocol` in `advrag.core.interfaces`. Implementations are registered by name and
+  selected in config, so an ablation is a config change.
+- **Provenance is first-class.** Chunks carry document id, section path and page/char span from
+  the moment they are created, which is what makes citations trustworthy.
+- **Deterministic ids.** Content-hash ids make ingestion idempotent and evaluation sets stable.
+- **Explicit, traceable control flow.** Every pipeline decision is a traced span.
+- **Hard cost limits.** Every LLM call goes through `BudgetedLLM`. It reserves the worst-case
+  cost before the call, refuses calls that would exceed the project budget (default **$20**),
+  and records the actual cost in a persistent ledger.
+
+## Layout
+
+```
+src/advrag/
+  config.py               typed settings: YAML + env overrides
+  core/models.py          Document, Element, Chunk, Query, Answer, Citation, ...
+  core/interfaces.py      Protocols for every pipeline component
+  core/registry.py        name -> implementation registries
+  llm/types.py            provider-neutral LLM request/response types
+  llm/budgeted.py         budget-enforcing LLM wrapper
+  llm/fake.py             deterministic LLM for tests
+  observability/cost.py   pricing, cost ledger, budget guard
+  observability/tracing.py  span-based tracing
+configs/default.yaml      default experiment config
+docs/report/              per-phase implementation notes (source of the PDF)
+```
+
+## Development
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync                 # create .venv and install all dependency groups
+make check              # lint + type-check + tests
+make report             # rebuild docs/Implementation_Report.pdf
+```
+
+Configuration lives in `configs/default.yaml`. Override any field with an environment variable
+`ADVRAG_<SECTION>__<FIELD>`, e.g. `ADVRAG_BUDGET__TOTAL_LIMIT_USD=5`.

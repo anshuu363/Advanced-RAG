@@ -1,0 +1,35 @@
+# Default experiment configuration. Override per machine with ADVRAG_<SECTION>__<FIELD> env vars.
+
+paths:
+  data_dir: data
+  state_dir: .advrag
+
+llm:
+  provider: anthropic
+  model: claude-haiku-5-5
+  max_tokens: 2048
+
+budget:
+  total_limit_usd: 20.0      # hard cap for the whole project, enforced before every LLM call
+  run_limit_usd: null        # optional cap per run (set for evaluation sweeps)
+  warn_fraction: 0.8
+  chars_per_token_estimate: 3.0
+  batch_discount: 0.5
+  ledger_file: cost_ledger.jsonl
+
+# USD per million tokens. A model without an entry here cannot be called (its cost can't be tracked).
+pricing:
+  claude-haiku-5-5:
+    input_per_mtok: 0.10
+    output_per_mtok: 0.50
+    long_context_threshold: 100000
+    long_input_per_mtok: 0.50
+    long_output_per_mtok: 2.50
+  claude-sonnet-5-5:
+    input_per_mtok: 2.00
+    output_per_mtok: 10.00
+    cache_read_per_mtok: 0.10
+
+logging:
+  level: INFO
+  json_format: false
