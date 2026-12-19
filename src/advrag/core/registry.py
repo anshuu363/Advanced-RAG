@@ -55,7 +55,6 @@ class Registry(Generic[T]):
 
 
 # One registry per swappable component type. Implementations are added in later phases.
-PARSERS: Registry[Any] = Registry("parser")
 CHUNKERS: Registry[Any] = Registry("chunker")
 EMBEDDERS: Registry[Any] = Registry("embedder")
 VECTOR_STORES: Registry[Any] = Registry("vector_store")

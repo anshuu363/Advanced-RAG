@@ -143,7 +143,7 @@ class Chunk(_Frozen):
     span: SourceSpan | None = None
     parent_id: str | None = None
     """For hierarchical (small-to-big) chunking: id of the larger chunk this one belongs to."""
-    token_count: int | None = Field(default=None, ge=0)
+    word_count: int = Field(default=0, ge=0)
     metadata: dict[str, Any] = Field(default_factory=dict)
 
     @staticmethod

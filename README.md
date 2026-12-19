@@ -10,7 +10,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 - cites every important statement back to its source document, section and page,
 - is evaluated systematically, with an ablation table showing what each component adds.
 
-> Status: **Phase 0 (Foundations) complete.** See the roadmap below and
+> Status: **Phase 1 (Ingestion) complete.** See the roadmap below and
 > [`docs/Implementation_Report.pdf`](docs/Implementation_Report.pdf) for detailed notes on each phase.
 
 ## Roadmap
@@ -18,7 +18,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Foundations: data models, interfaces, config, tracing, cost/budget guard, CI | ✅ |
-| 1 | Structure-aware document ingestion and chunking strategies | ⏳ |
+| 1 | Structure-aware document ingestion and chunking strategies | ✅ |
 | 2 | Hybrid retrieval (dense + BM25, RRF fusion, cross-encoder reranking) | ⏳ |
 | 3 | Evaluation harness (HotpotQA subset + arXiv corpus, retrieval metrics) | ⏳ |
 | 4 | Query understanding (routing, rewriting, decomposition, HyDE) | ⏳ |
@@ -49,6 +49,9 @@ src/advrag/
   core/models.py          Document, Element, Chunk, Query, Answer, Citation, ...
   core/interfaces.py      Protocols for every pipeline component
   core/registry.py        name -> implementation registries
+  ingestion/parsers.py    PDF/DOCX/HTML/Markdown/text -> structured Document
+  ingestion/chunkers.py   fixed-size and structure-aware chunking
+  ingestion/pipeline.py   parse folders, chunk, save/load JSONL
   llm/types.py            provider-neutral LLM request/response types
   llm/budgeted.py         budget-enforcing LLM wrapper
   llm/fake.py             deterministic LLM for tests
@@ -66,6 +69,9 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv sync                 # create .venv and install all dependency groups
 make check              # lint + type-check + tests
 make report             # rebuild docs/Implementation_Report.pdf
+
+uv run python scripts/download_arxiv.py          # fetch the 27-paper corpus
+uv run python scripts/ingest.py --chunker structure   # parse + chunk + stats
 ```
 
 Configuration lives in `configs/default.yaml`. Override any field with an environment variable
