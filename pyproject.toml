@@ -6,12 +6,15 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.15.0",
+    "fastembed>=0.10.0",
     "numpy>=1.26",
+    "py-rust-stemmers>=0.1.8",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
     "pymupdf>=2.3",
     "python-docx>=1.2.0",
     "pyyaml>=6.0",
+    "qdrant-client>=1.20.1",
 ]
 
 [dependency-groups]
@@ -52,7 +55,7 @@ plugins = ["pydantic.mypy"]
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["reportlab.*", "pymupdf4llm.*"]
+module = ["reportlab.*", "pymupdf4llm.*", "py_rust_stemmers.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

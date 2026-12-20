@@ -54,10 +54,7 @@ class Registry(Generic[T]):
         return name in self._factories
 
 
-# One registry per swappable component type. Implementations are added in later phases.
+# Registries exist only where several interchangeable implementations are picked by name.
+# Retrieval components are composed (dense + sparse + reranker) by advrag.retrieval.build_retriever.
 CHUNKERS: Registry[Any] = Registry("chunker")
-EMBEDDERS: Registry[Any] = Registry("embedder")
-VECTOR_STORES: Registry[Any] = Registry("vector_store")
-RETRIEVERS: Registry[Any] = Registry("retriever")
-RERANKERS: Registry[Any] = Registry("reranker")
 LLM_CLIENTS: Registry[Any] = Registry("llm_client")

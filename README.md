@@ -10,7 +10,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 - cites every important statement back to its source document, section and page,
 - is evaluated systematically, with an ablation table showing what each component adds.
 
-> Status: **Phase 1 (Ingestion) complete.** See the roadmap below and
+> Status: **Phase 2 (Hybrid retrieval) complete.** See the roadmap below and
 > [`docs/Implementation_Report.pdf`](docs/Implementation_Report.pdf) for detailed notes on each phase.
 
 ## Roadmap
@@ -19,7 +19,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 |---|---|---|
 | 0 | Foundations: data models, interfaces, config, tracing, cost/budget guard, CI | ✅ |
 | 1 | Structure-aware document ingestion and chunking strategies | ✅ |
-| 2 | Hybrid retrieval (dense + BM25, RRF fusion, cross-encoder reranking) | ⏳ |
+| 2 | Hybrid retrieval (dense + BM25, RRF fusion, cross-encoder reranking) | ✅ |
 | 3 | Evaluation harness (HotpotQA subset + arXiv corpus, retrieval metrics) | ⏳ |
 | 4 | Query understanding (routing, rewriting, decomposition, HyDE) | ⏳ |
 | 5 | Grounded generation with citations | ⏳ |
@@ -31,8 +31,8 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 ## Architecture principles
 
 - **Interfaces first.** Every swappable stage (parser, chunker, embedder, retriever, reranker,
-  LLM) is a `Protocol` in `advrag.core.interfaces`. Implementations are registered by name and
-  selected in config, so an ablation is a config change.
+  LLM) is a `Protocol` in `advrag.core.interfaces`. Implementations are selected or composed
+  from config, so an ablation is a config change.
 - **Provenance is first-class.** Chunks carry document id, section path and page/char span from
   the moment they are created, which is what makes citations trustworthy.
 - **Deterministic ids.** Content-hash ids make ingestion idempotent and evaluation sets stable.
@@ -52,6 +52,10 @@ src/advrag/
   ingestion/parsers.py    PDF/DOCX/HTML/Markdown/text -> structured Document
   ingestion/chunkers.py   fixed-size and structure-aware chunking
   ingestion/pipeline.py   parse folders, chunk, save/load JSONL
+  retrieval/encoders.py   local ONNX embedder (bge-small) and cross-encoder reranker
+  retrieval/vector_store.py  Qdrant dense index (embedded by default, server optional)
+  retrieval/retrievers.py dense, BM25, RRF hybrid, reranked retrievers
+  retrieval/__init__.py   build_retriever: composes retrievers from config
   llm/types.py            provider-neutral LLM request/response types
   llm/budgeted.py         budget-enforcing LLM wrapper
   llm/fake.py             deterministic LLM for tests
@@ -72,7 +76,13 @@ make report             # rebuild docs/Implementation_Report.pdf
 
 uv run python scripts/download_arxiv.py          # fetch the 27-paper corpus
 uv run python scripts/ingest.py --chunker structure   # parse + chunk + stats
+uv run python scripts/build_index.py             # embed chunks into Qdrant (~1.5 min)
+uv run python scripts/search.py "What is RRF?" --compare   # dense / sparse / hybrid / +rerank
 ```
+
+Qdrant runs embedded (saved under `data/indexes/qdrant`), so nothing else needs to be running.
+To use a Qdrant server instead: `docker run -p 6333:6333 qdrant/qdrant` and set
+`ADVRAG_RETRIEVAL__QDRANT_URL=http://localhost:6333`.
 
 Configuration lives in `configs/default.yaml`. Override any field with an environment variable
 `ADVRAG_<SECTION>__<FIELD>`, e.g. `ADVRAG_BUDGET__TOTAL_LIMIT_USD=5`.

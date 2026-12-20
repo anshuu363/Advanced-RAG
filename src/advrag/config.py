@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -76,6 +76,22 @@ class BudgetSettings(_Section):
     ledger_file: str = "cost_ledger.jsonl"
 
 
+class RetrievalSettings(_Section):
+    chunks_file: Path = Path("data/processed/chunks_structure.jsonl")
+    mode: Literal["dense", "sparse", "hybrid"] = "hybrid"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    query_prefix: str = "Represent this sentence for searching relevant passages: "
+    reranker_model: str | None = "Xenova/ms-marco-MiniLM-L-6-v2"
+    """Cross-encoder used to re-order the candidates; null disables reranking."""
+    candidates: int = Field(default=30, gt=0)
+    """How many results each first-stage retriever returns for fusion and reranking."""
+    rrf_k: int = Field(default=60, gt=0)
+    qdrant_url: str | None = None
+    """Qdrant server URL; when null, Qdrant runs embedded and persists to qdrant_path."""
+    qdrant_path: Path = Path("data/indexes/qdrant")
+    collection: str = "chunks_structure"
+
+
 class LoggingSettings(_Section):
     level: str = "INFO"
     json_format: bool = False
@@ -93,6 +109,7 @@ class Settings(BaseSettings):
     llm: LLMSettings = LLMSettings()
     budget: BudgetSettings = BudgetSettings()
     pricing: dict[str, ModelPricing] = Field(default_factory=dict)
+    retrieval: RetrievalSettings = RetrievalSettings()
     logging: LoggingSettings = LoggingSettings()
 
     @property

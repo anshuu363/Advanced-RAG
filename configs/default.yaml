@@ -30,6 +30,17 @@ pricing:
     output_per_mtok: 10.00
     cache_read_per_mtok: 0.10
 
+retrieval:
+  chunks_file: data/processed/chunks_structure.jsonl
+  mode: hybrid                 # dense | sparse | hybrid
+  embedding_model: BAAI/bge-small-en-v1.5
+  reranker_model: Xenova/ms-marco-MiniLM-L-6-v2   # null = no reranking
+  candidates: 30               # per retriever, before fusion and reranking
+  rrf_k: 60
+  qdrant_url: null             # null = embedded Qdrant persisted at qdrant_path
+  qdrant_path: data/indexes/qdrant
+  collection: chunks_structure
+
 logging:
   level: INFO
   json_format: false
