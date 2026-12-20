@@ -102,6 +102,10 @@ class QdrantStore:
             return 0
         return self.client.count(self.collection).count
 
+    def close(self) -> None:
+        """Release the client (embedded mode locks its folder until closed)."""
+        self.client.close()
+
     def clear(self) -> None:
         if self.client.collection_exists(self.collection):
             self.client.delete_collection(self.collection)

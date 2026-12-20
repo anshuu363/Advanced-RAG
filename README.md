@@ -10,7 +10,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 - cites every important statement back to its source document, section and page,
 - is evaluated systematically, with an ablation table showing what each component adds.
 
-> Status: **Phase 2 (Hybrid retrieval) complete.** See the roadmap below and
+> Status: **Phase 3 (Evaluation harness) complete.** See the roadmap below and
 > [`docs/Implementation_Report.pdf`](docs/Implementation_Report.pdf) for detailed notes on each phase.
 
 ## Roadmap
@@ -20,7 +20,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 | 0 | Foundations: data models, interfaces, config, tracing, cost/budget guard, CI | ✅ |
 | 1 | Structure-aware document ingestion and chunking strategies | ✅ |
 | 2 | Hybrid retrieval (dense + BM25, RRF fusion, cross-encoder reranking) | ✅ |
-| 3 | Evaluation harness (HotpotQA subset + arXiv corpus, retrieval metrics) | ⏳ |
+| 3 | Evaluation harness (HotpotQA subset + arXiv corpus, retrieval metrics) | ✅ |
 | 4 | Query understanding (routing, rewriting, decomposition, HyDE) | ⏳ |
 | 5 | Grounded generation with citations | ⏳ |
 | 6 | Adaptive retrieval and self-correction (evidence grading, claim verification) | ⏳ |
@@ -56,12 +56,16 @@ src/advrag/
   retrieval/vector_store.py  Qdrant dense index (embedded by default, server optional)
   retrieval/retrievers.py dense, BM25, RRF hybrid, reranked retrievers
   retrieval/__init__.py   build_retriever: composes retrievers from config
+  evaluation/datasets.py  labelled questions, evidence-quote relevance, HotpotQA loader
+  evaluation/metrics.py   Recall@k, AllFound@k, MRR, nDCG@k and the evaluation loop
   llm/types.py            provider-neutral LLM request/response types
   llm/budgeted.py         budget-enforcing LLM wrapper
   llm/fake.py             deterministic LLM for tests
   observability/cost.py   pricing, cost ledger, budget guard
   observability/tracing.py  span-based tracing
 configs/default.yaml      default experiment config
+data/eval/                labelled question sets (hand-written arXiv set, HotpotQA subset)
+results/                  evaluation outputs (retrieval.md is the comparison table)
 docs/report/              per-phase implementation notes (source of the PDF)
 ```
 
@@ -78,7 +82,14 @@ uv run python scripts/download_arxiv.py          # fetch the 27-paper corpus
 uv run python scripts/ingest.py --chunker structure   # parse + chunk + stats
 uv run python scripts/build_index.py             # embed chunks into Qdrant (~1.5 min)
 uv run python scripts/search.py "What is RRF?" --compare   # dense / sparse / hybrid / +rerank
+
+uv run python scripts/prepare_hotpotqa.py        # HotpotQA subset -> corpus + questions
+uv run python scripts/evaluate_retrieval.py      # metrics table -> results/retrieval.md
 ```
+
+`evaluate_retrieval.py` expects three Qdrant collections. Build the extra two with
+`ADVRAG_RETRIEVAL__CHUNKS_FILE=data/processed/chunks_fixed.jsonl ADVRAG_RETRIEVAL__COLLECTION=chunks_fixed`
+and `...chunks_hotpotqa.jsonl ... COLLECTION=hotpotqa` in front of `scripts/build_index.py`.
 
 Qdrant runs embedded (saved under `data/indexes/qdrant`), so nothing else needs to be running.
 To use a Qdrant server instead: `docker run -p 6333:6333 qdrant/qdrant` and set
