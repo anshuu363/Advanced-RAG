@@ -3,6 +3,7 @@
 * :class:`DenseRetriever`  - semantic similarity of embeddings (finds paraphrases).
 * :class:`BM25Retriever`   - lexical term matching (finds exact names, acronyms, numbers).
 * :class:`HybridRetriever` - runs several retrievers and merges them with Reciprocal Rank Fusion.
+* :class:`MultiQueryRetriever` - searches once per query (sub-queries, HyDE passage) and fuses.
 * :class:`RerankedRetriever` - re-orders any retriever's top candidates with a cross-encoder.
 
 All of them satisfy the same ``Retriever`` protocol, so they nest freely and ablations
@@ -14,7 +15,7 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any
 
 import numpy as np
@@ -160,6 +161,34 @@ class HybridRetriever:
     def retrieve(self, query: str, k: int, filters: Filters | None = None) -> list[ScoredChunk]:
         depth = max(k, self.candidates)
         rankings = [r.retrieve(query, depth, filters) for r in self.retrievers]
+        return reciprocal_rank_fusion(rankings, self.rrf_k)[:k]
+
+
+class MultiQueryRetriever:
+    """Expands a question into several search queries, runs each, and fuses them with RRF.
+
+    ``expand`` maps the question to the queries to run (e.g. the question plus its sub-queries
+    from query analysis). An empty expansion means "retrieve nothing" (out-of-scope question).
+    """
+
+    def __init__(
+        self,
+        base: Retriever,
+        expand: Callable[[str], Sequence[str]],
+        candidates: int = 30,
+        rrf_k: int = 60,
+    ) -> None:
+        self.base = base
+        self.expand = expand
+        self.candidates = candidates
+        self.rrf_k = rrf_k
+
+    def retrieve(self, query: str, k: int, filters: Filters | None = None) -> list[ScoredChunk]:
+        queries = list(dict.fromkeys(self.expand(query)))  # de-duplicated, order kept
+        if len(queries) <= 1:
+            return self.base.retrieve(queries[0], k, filters) if queries else []
+        depth = max(k, self.candidates)
+        rankings = [self.base.retrieve(q, depth, filters) for q in queries]
         return reciprocal_rank_fusion(rankings, self.rrf_k)[:k]
 
 

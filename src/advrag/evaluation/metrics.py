@@ -74,3 +74,20 @@ def evaluate(
     }
     summary["all"]["latency_ms_median"] = statistics.median(latencies)
     return summary
+
+
+def markdown_table(
+    by_setup: dict[str, dict[str, dict[str, float]]], columns: Sequence[str], group: str = "all"
+) -> list[str]:
+    """One row per set-up for one question group, plus median latency when it was measured."""
+    lines = ["| Set-up | " + " | ".join(columns) + " | Median latency |"]
+    lines.append("|---" * (len(columns) + 2) + "|")
+    for name, summary in by_setup.items():
+        if group not in summary:
+            continue
+        row = summary[group]
+        latency = f"{summary['all']['latency_ms_median']:.0f} ms"
+        lines.append(
+            f"| {name} | " + " | ".join(f"{row[c]:.3f}" for c in columns) + f" | {latency} |"
+        )
+    return lines

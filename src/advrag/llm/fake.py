@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import math
 from collections.abc import Callable, Iterable
+from pathlib import Path
 
 from advrag.core.registry import LLM_CLIENTS
 from advrag.llm.types import LLMRequest, LLMResponse, TokenUsage
@@ -59,3 +61,26 @@ class FakeLLM:
             ),
             stop_reason="end_turn",
         )
+
+
+def replay(path: Path) -> Responder:
+    """Responder that serves recorded responses, keyed by (request tag, last user message).
+
+    Lets LLM-dependent stages be developed and evaluated offline: the responses in ``path`` were
+    written ahead of time (JSONL lines of {"tag", "input", "output"}), and a request whose key was
+    never recorded fails loudly instead of being answered with something made up.
+    """
+    recorded: dict[tuple[str, str], str] = {}
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                row = json.loads(line)
+                recorded[(row["tag"], row["input"])] = row["output"]
+
+    def respond(request: LLMRequest) -> str:
+        key = (request.tag, request.messages[-1].content)
+        if key not in recorded:
+            raise KeyError(f"No recorded {request.tag!r} response for: {key[1][:80]!r}")
+        return recorded[key]
+
+    return respond

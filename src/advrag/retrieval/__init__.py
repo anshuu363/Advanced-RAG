@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from advrag.config import RetrievalSettings
 from advrag.core.interfaces import Retriever
@@ -12,6 +12,7 @@ from advrag.retrieval.retrievers import (
     BM25Retriever,
     DenseRetriever,
     HybridRetriever,
+    MultiQueryRetriever,
     RerankedRetriever,
 )
 from advrag.retrieval.vector_store import QdrantStore
@@ -22,10 +23,18 @@ def open_store(cfg: RetrievalSettings) -> QdrantStore:
 
 
 def build_retriever(
-    cfg: RetrievalSettings, chunks: Sequence[Chunk], store: QdrantStore | None = None
+    cfg: RetrievalSettings,
+    chunks: Sequence[Chunk],
+    store: QdrantStore | None = None,
+    expand: Callable[[str], Sequence[str]] | None = None,
 ) -> Retriever:
-    """Compose the retriever described by config: ``mode`` picks the first stage, and a
-    configured ``reranker_model`` wraps it with a cross-encoder."""
+    """Compose the retriever described by config: ``mode`` picks the first stage, a configured
+    ``reranker_model`` re-orders its candidates, and ``expand`` (query understanding) runs that
+    whole pipeline once per search query and fuses the results.
+
+    Reranking happens per search query, not once against the original question: measured in
+    Phase 4, a cross-encoder scoring against a two-part question pushes down chunks that answer
+    only one part, which undid the benefit of decomposition."""
     first_stage: list[Retriever] = []
     if cfg.mode in ("dense", "hybrid"):
         embedder = FastEmbedEmbedder(cfg.embedding_model, query_prefix=cfg.query_prefix)
@@ -41,6 +50,8 @@ def build_retriever(
     if cfg.reranker_model:
         reranker = CrossEncoderReranker(cfg.reranker_model)
         retriever = RerankedRetriever(retriever, reranker, candidates=cfg.candidates)
+    if expand is not None:
+        retriever = MultiQueryRetriever(retriever, expand, cfg.candidates, cfg.rrf_k)
     return retriever
 
 

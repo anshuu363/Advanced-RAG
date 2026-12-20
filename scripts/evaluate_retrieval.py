@@ -16,7 +16,7 @@ from pathlib import Path
 
 from advrag.config import load_settings
 from advrag.evaluation.datasets import load_questions
-from advrag.evaluation.metrics import evaluate
+from advrag.evaluation.metrics import evaluate, markdown_table
 from advrag.ingestion.pipeline import load_chunks
 from advrag.retrieval import build_retriever, open_store
 
@@ -53,7 +53,10 @@ def main() -> None:
             setup = cfg.model_copy(update={"mode": mode, "reranker_model": reranker})
             results[dataset][name] = evaluate(build_retriever(setup, chunks, store), questions)
             row = results[dataset][name]["all"]
-            print(f"{dataset:16} {name:16} R@5 {row['recall@5']:.3f}  MRR {row['mrr']:.3f}")
+            print(
+                f"{dataset:16} {name:16} R@5 {row['recall@5']:.3f}  MRR {row['mrr']:.3f}",
+                flush=True,
+            )
         store.close()
 
     out = ROOT / "results"
@@ -63,12 +66,7 @@ def main() -> None:
     for dataset, by_setup in results.items():
         n = next(iter(by_setup.values()))["all"]["n"]
         lines += [f"\n### {dataset} ({n:.0f} questions)\n"]
-        lines += ["| Set-up | " + " | ".join(COLUMNS) + " | Median latency |"]
-        lines += ["|---" * (len(COLUMNS) + 2) + "|"]
-        for name, summary in by_setup.items():
-            row = summary["all"]
-            cells = " | ".join(f"{row[c]:.3f}" for c in COLUMNS)
-            lines.append(f"| {name} | {cells} | {row['latency_ms_median']:.0f} ms |")
+        lines += markdown_table(by_setup, COLUMNS)
     (out / "retrieval.md").write_text("\n".join(lines).strip() + "\n")
     print(f"\nWrote {out / 'retrieval.md'}")
 
