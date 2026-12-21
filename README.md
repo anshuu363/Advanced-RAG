@@ -10,7 +10,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 - cites every important statement back to its source document, section and page,
 - is evaluated systematically, with an ablation table showing what each component adds.
 
-> Status: **Phase 4 (Query understanding) complete.** See the roadmap below and
+> Status: **Phase 5 (Grounded generation) complete.** See the roadmap below and
 > [`docs/Implementation_Report.pdf`](docs/Implementation_Report.pdf) for detailed notes on each phase.
 
 ## Roadmap
@@ -22,7 +22,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 | 2 | Hybrid retrieval (dense + BM25, RRF fusion, cross-encoder reranking) | ✅ |
 | 3 | Evaluation harness (HotpotQA subset + arXiv corpus, retrieval metrics) | ✅ |
 | 4 | Query understanding (routing, rewriting, decomposition, HyDE) | ✅ |
-| 5 | Grounded generation with citations | ⏳ |
+| 5 | Grounded generation with citations | ✅ |
 | 6 | Adaptive retrieval and self-correction (evidence grading, claim verification) | ⏳ |
 | 7 | Efficiency (caching, async, latency/cost tracking) | ⏳ |
 | 8 | End-to-end evaluation and ablations | ⏳ |
@@ -57,8 +57,10 @@ src/advrag/
   retrieval/retrievers.py dense, BM25, RRF hybrid, reranked retrievers
   retrieval/__init__.py   build_retriever: composes retrievers from config
   evaluation/datasets.py  labelled questions, evidence-quote relevance, HotpotQA loader
-  evaluation/metrics.py   Recall@k, AllFound@k, MRR, nDCG@k and the evaluation loop
+  evaluation/metrics.py   retrieval metrics, evaluation loop, citation and answer scoring
   query/analyzer.py       LLM query analysis (intent + rewritten/sub-queries) and HyDE
+  generation/generator.py  cited answers; every quote is checked against its source
+  pipeline.py             question -> analysis -> retrieval -> cited answer (traced)
   llm/types.py            provider-neutral LLM request/response types
   llm/budgeted.py         budget-enforcing LLM wrapper
   llm/fake.py             deterministic LLM for tests; replay() serves recorded responses
@@ -87,6 +89,7 @@ uv run python scripts/search.py "What is RRF?" --compare   # dense / sparse / hy
 uv run python scripts/prepare_hotpotqa.py        # HotpotQA subset -> corpus + questions
 uv run python scripts/evaluate_retrieval.py      # metrics table -> results/retrieval.md
 uv run python scripts/evaluate_query_understanding.py  # -> results/query_understanding.md
+uv run python scripts/evaluate_generation.py     # cited answers -> results/generation.md
 ```
 
 No paid LLM calls yet: LLM stages are evaluated with responses recorded offline in

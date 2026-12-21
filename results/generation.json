@@ -1,0 +1,1074 @@
+{
+  "arxiv": [
+    {
+      "question": "In FLARE, what happens after the model drafts a temporary next sentence?",
+      "type": "factoid",
+      "gold": "It decides from the draft whether to retrieve; if not confident it uses the draft to form search queries, retrieves, and regenerates the sentence.",
+      "answer": "FLARE uses the draft to decide whether to retrieve: a confident sentence is accepted as it is. [1] If the model is not confident, the draft is used to form search queries, documents are retrieved, and the sentence is regenerated. [1] Retrieval is triggered when any token's probability falls below a threshold. [1]",
+      "sources": {
+        "[1]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2.1 Confidence-based Active Retrieval | p.4",
+        "[2]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
+        "[3]": "Active Retrieval Augmented Generation | 1 Introduction | p.2",
+        "[4]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
+        "[5]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3",
+        "[6]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
+        "[7]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.5",
+        "[8]": "Active Retrieval Augmented Generation | 6 Experimental Results > 6.1 Comparison with Baselines | p.7"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "What FEVER accuracy does Atlas reach when it retrieves from the FEVER Wikipedia corpus?",
+      "type": "factoid",
+      "gold": "80.1%, a new state of the art.",
+      "answer": "Atlas reaches 80.1%, a new state of the art, when its index is the FEVER Wikipedia corpus. [1]",
+      "sources": {
+        "[1]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.5.3 FEVER Results | p.15",
+        "[2]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 6 Discussion | p.19",
+        "[3]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.5.3 FEVER Results | p.14",
+        "[4]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.1 Benchmarks | p.9",
+        "[5]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.2 Technical details | p.9",
+        "[6]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.3 Pre-training loss and tasks | p.11",
+        "[7]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | A Training details and additional results > A.3 KILT | p.32",
+        "[8]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | D Zero-shot Evaluation Tasks > D.9 Fact Checking | p.19"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "What is the main metric for the re-ranking task in the Chinese embedding benchmark C-MTEB?",
+      "type": "factoid",
+      "gold": "MAP.",
+      "answer": "The main metric for re-ranking in C-MTEB is MAP. [1]",
+      "sources": {
+        "[1]": "C-Pack: Packed Resources For General Chinese Embeddings | 3.1 Benchmark: C-MTEB | p.4",
+        "[2]": "C-Pack: Packed Resources For General Chinese Embeddings | 3.1 Benchmark: C-MTEB | p.4",
+        "[3]": "C-Pack: Packed Resources For General Chinese Embeddings | 3.1 Benchmark: C-MTEB | p.4",
+        "[4]": "C-Pack: Packed Resources For General Chinese Embeddings | 3.4 Training Recipe | p.6",
+        "[5]": "C-Pack: Packed Resources For General Chinese Embeddings | 3.1 Benchmark: C-MTEB | p.4",
+        "[6]": "C-Pack: Packed Resources For General Chinese Embeddings | 4 EXPERIMENTS | p.6",
+        "[7]": "C-Pack: Packed Resources For General Chinese Embeddings | 4.2 Detailed Analysis | p.7",
+        "[8]": "C-Pack: Packed Resources For General Chinese Embeddings | 1 INTRODUCTION | p.2"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "What can be the most expensive step when ColBERT re-ranks candidates?",
+      "type": "factoid",
+      "gold": "Gathering, stacking and transferring document embeddings from CPU to GPU.",
+      "answer": "Gathering, stacking and transferring the document embeddings from CPU to GPU can be the most expensive step. [1]",
+      "sources": {
+        "[1]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.1 Architecture | p.4",
+        "[2]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.5 Top- k Re-ranking with ColBERT | p.5",
+        "[3]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.7",
+        "[4]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.7",
+        "[5]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.5 Top- k Re-ranking with ColBERT | p.5",
+        "[6]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.5 Top- k Re-ranking with ColBERT | p.5",
+        "[7]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.1 Methodology | p.6",
+        "[8]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.8"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "What component does CRAG use to judge the quality of retrieved documents?",
+      "type": "factoid",
+      "gold": "A lightweight retrieval evaluator that returns a confidence degree used to trigger different actions.",
+      "answer": "CRAG uses a lightweight retrieval evaluator. [2][5] The evaluator is a fine-tuned T5-large model. [4] Its confidence score triggers one of three actions: Correct, Incorrect or Ambiguous. [2]",
+      "sources": {
+        "[1]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.4",
+        "[2]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
+        "[3]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.1 Overview of Model Inference | p.3",
+        "[4]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.4",
+        "[5]": "Corrective Retrieval Augmented Generation | Abstract | p.1",
+        "[6]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.3",
+        "[7]": "Corrective Retrieval Augmented Generation | 6 Conclusion & Limitation | p.10",
+        "[8]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.3 Action Trigger | p.5"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.6666666666666666
+    },
+    {
+      "question": "How does the automatic FActScore estimator assess a generation?",
+      "type": "factoid",
+      "gold": "It splits the generation into atomic facts and validates each against a knowledge source using retrieval and a strong LM.",
+      "answer": "It breaks the generation into atomic facts and validates each one against a given knowledge source, using retrieval and strong language models. [1][2]",
+      "sources": {
+        "[1]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 1 Introduction | p.2",
+        "[2]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.1 Model | p.6",
+        "[3]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation | p.6",
+        "[4]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.3.2 Results | p.9",
+        "[5]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.2 Evaluation of Estimators | p.7",
+        "[6]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.2 Evaluation of Estimators | p.7",
+        "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.1 Model | p.6",
+        "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.9"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "How were HotpotQA questions written by crowd workers?",
+      "type": "factoid",
+      "gold": "Workers saw multiple supporting documents and had to write questions requiring reasoning over all of them.",
+      "answer": "Crowd workers were shown multiple supporting documents and asked to write questions that require reasoning about all of them. [1] They also had to provide the supporting facts they used to answer the question. [1]",
+      "sources": {
+        "[1]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 1 Introduction | p.2",
+        "[2]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.3 Establishing Human Performance | p.9",
+        "[3]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | A Data Collection Details > A.2 Further Data Collection Details | p.11",
+        "[4]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection | p.2",
+        "[5]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection | p.3",
+        "[6]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 4 Dataset Analysis | p.4",
+        "[7]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 1 Introduction | p.1",
+        "[8]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | Abstract | p.1"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "When does IRCoT stop its retrieve-and-reason loop?",
+      "type": "factoid",
+      "gold": "When the CoT sentence contains 'answer is:' or a maximum number of steps is reached; then it returns all collected paragraphs.",
+      "answer": "IRCoT stops when the generated chain of thought contains \"answer is\" or the number of steps exceeds a threshold. [1] All the collected paragraphs are then returned as the retrieval result. [1]",
+      "sources": {
+        "[1]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 3 Chain-of-Thought-Guided Retrieval and Open-Domain QA > 3.1 Interleaving Retrieval with Chain-of-Thought Reasoning | p.4",
+        "[2]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 3 Chain-of-Thought-Guided Retrieval and Open-Domain QA > 3.1 Interleaving Retrieval with Chain-of-Thought Reasoning | p.3",
+        "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.5",
+        "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 4 Experimental Setup > 4.1 Models | p.5",
+        "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 4 Experimental Setup > 4.1 Models | p.5",
+        "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Abstract | p.1",
+        "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
+        "[8]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 6 Conclusions | p.9"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.0,
+      "citation_precision": 0.0
+    },
+    {
+      "question": "How did the Lost in the Middle authors test whether instruction tuning causes position bias?",
+      "type": "factoid",
+      "gold": "By comparing MPT-30B-Instruct against its base model MPT-30B.",
+      "answer": "They compared the multi-document question answering performance of MPT-30B-Instruct with its base model, MPT-30B. [3] Both models showed a U-shaped performance curve, so instruction tuning is not necessarily the cause. [3]",
+      "sources": {
+        "[1]": "Lost in the Middle: How Language Models Use Long Contexts | 4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information? > 4.3 Effect of Instruction Fine-Tuning | p.9",
+        "[2]": "Lost in the Middle: How Language Models Use Long Contexts | 4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information? > 4.3 Effect of Instruction Fine-Tuning | p.9",
+        "[3]": "Lost in the Middle: How Language Models Use Long Contexts | 4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information? > 4.3 Effect of Instruction Fine-Tuning | p.8",
+        "[4]": "Lost in the Middle: How Language Models Use Long Contexts | C Randomizing Distractor Order in Multi-Document QA | p.14",
+        "[5]": "Lost in the Middle: How Language Models Use Long Contexts | 2 Multi-Document Question Answering > 2.2 Models | p.4",
+        "[6]": "CHAIN-OF-VERIFICATION REDUCES HALLUCINATION IN LARGE LANGUAGE MODELS | 4 EXPERIMENTS > 4.2 BASELINES | p.6",
+        "[7]": "Lost in the Middle: How Language Models Use Long Contexts | 1 Introduction | p.2",
+        "[8]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 4 EXPERIMENTS > 4.2 BASELINES | p.7"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Why can't practitioners always train dense retrievers on MS-MARCO?",
+      "type": "factoid",
+      "gold": "Large judged datasets cannot always be assumed, and MS-MARCO restricts commercial use.",
+      "answer": "A large judged dataset like MS-MARCO cannot always be assumed to exist. [1] MS-MARCO also restricts commercial use, so it cannot be adopted in many real-world search scenarios. [1]",
+      "sources": {
+        "[1]": "Precise Zero-Shot Dense Retrieval without Relevance Labels | 1 Introduction | p.1",
+        "[2]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | C Training and In-domain Evaluation | p.17",
+        "[3]": "Precise Zero-Shot Dense Retrieval without Relevance Labels | 4 Experiments > 4.4 Multilingual Retrieval | p.6",
+        "[4]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 5 Results and Analysis | p.7",
+        "[5]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | B Implementation Details | p.15",
+        "[6]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6",
+        "[7]": "Lost in the Middle: How Language Models Use Long Contexts | 5 Is More Context Is Always Better? A Case Study With Open-Domain QA | p.9",
+        "[8]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "How long are the documents in the QuALITY dataset used by RAPTOR?",
+      "type": "factoid",
+      "gold": "About 5,000 tokens on average.",
+      "answer": "QuALITY's context passages average approximately 5,000 tokens. [1]",
+      "sources": {
+        "[1]": "RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL | 4 EXPERIMENTS | p.6",
+        "[2]": "RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL | C DATASET STATISTICS AND COMPRESSION RATIOS | p.17",
+        "[3]": "RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL | 4 EXPERIMENTS | p.6",
+        "[4]": "Dense Passage Retrieval for Open-Domain Question Answering | 6 Experiments: Question Answering > 6.2 Results | p.8",
+        "[5]": "RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL | 4 EXPERIMENTS | p.8",
+        "[6]": "Dense Passage Retrieval for Open-Domain Question Answering | 3 Dense Passage Retriever (DPR) > 3.2 Training | p.3",
+        "[7]": "RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL | A SCALABILITY AND COMPUTATIONAL EFFICIENCY OF THE TREE-BUILDING PROCESS | p.15",
+        "[8]": "Improving language models by retrieving from trillions of tokens | 2. Method > 2.1. Training dataset | p.3"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Which quality dimension was hardest for Ragas to evaluate?",
+      "type": "factoid",
+      "gold": "Context relevance.",
+      "answer": "Context relevance was the hardest quality dimension to evaluate. [1] ChatGPT often struggled to select the crucial sentences from the context, especially when it was long. [1]",
+      "sources": {
+        "[1]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
+        "[2]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 4 The WikiEval Dataset | p.4",
+        "[3]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
+        "[4]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
+        "[5]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | Abstract | p.1",
+        "[6]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 3 Evaluation Strategies | p.3",
+        "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | C Editing Experiments > C.3 Results | p.22",
+        "[8]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 4 The WikiEval Dataset | p.4"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "What are Self-RAG's special reflection tokens for?",
+      "type": "factoid",
+      "gold": "They signal whether retrieval is needed and judge the output's relevance, support and completeness.",
+      "answer": "Reflection tokens signal the need for retrieval or confirm the output's relevance, support or completeness. [4] They are divided into retrieval tokens and critique tokens. [2]",
+      "sources": {
+        "[1]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
+        "[2]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
+        "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
+        "[4]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.3",
+        "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.2",
+        "[6]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | A SELF-RAG DETAILS > A.1 REFLECTION TOKENS. | p.17",
+        "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.3 SELF-RAG INFERENCE | p.6",
+        "[8]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.2 TRAINING THE GENERATOR MODEL | p.5"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "In the E5 analysis, which fine-tuning data works best for retrieval and which helps STS?",
+      "type": "factoid",
+      "gold": "MS-MARCO + NQ works best for retrieval; NLI data helps STS and classification.",
+      "answer": "MS-MARCO + NQ performs best on retrieval tasks, while NLI data helps STS. [1][2]",
+      "sources": {
+        "[1]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | 5 Experiments > 5.5 Analysis | p.8",
+        "[2]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | 4 Method > 4.2 Fine-tuning with Labeled Data | p.4",
+        "[3]": "Retrieval-Augmented Generation for Large Language Models: A Survey | A. Context Curation | p.10",
+        "[4]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.4",
+        "[5]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.4 Fine-tuning | p.12",
+        "[6]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | C Training and In-domain Evaluation | p.17",
+        "[7]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | 6 Conclusion | p.8",
+        "[8]": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks | 4 Evaluation - Semantic Textual Similarity > 4.2 Supervised STS | p.4"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "How do FLARE and IRCoT differ in what they use as the query for each new retrieval?",
+      "type": "comparison",
+      "gold": "FLARE uses a draft of the upcoming sentence; IRCoT uses the last generated chain-of-thought sentence.",
+      "answer": "FLARE uses the upcoming sentence it has just generated as the search query. [1][5] IRCoT retrieves after each chain-of-thought step, but the sources do not say what text it uses as the query. [8]",
+      "sources": {
+        "[1]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
+        "[2]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
+        "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
+        "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
+        "[5]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3",
+        "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Limitations | p.9",
+        "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
+        "[8]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 6 Conclusions | p.9"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.0,
+      "citation_precision": 0.0
+    },
+    {
+      "question": "What criticism of standard RAG do Self-RAG and CRAG share?",
+      "type": "comparison",
+      "gold": "Both say standard RAG uses retrieved passages indiscriminately, regardless of relevance.",
+      "answer": "Self-RAG criticizes common RAG approaches for retrieving passages indiscriminately; the sources do not state CRAG's own criticism of standard RAG. [5]",
+      "sources": {
+        "[1]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
+        "[2]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
+        "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 4 EXPERIMENTS > 5.2 ANALYSIS | p.9",
+        "[4]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.3 Results | p.8",
+        "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.3",
+        "[6]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.3 Results | p.7",
+        "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
+        "[8]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.5,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "How do Adaptive-RAG and FLARE decide whether retrieval is needed?",
+      "type": "comparison",
+      "gold": "Adaptive-RAG classifies query complexity up front; FLARE retrieves during generation when the model is not confident in its next sentence.",
+      "answer": "Adaptive-RAG uses a trained classifier, a smaller language model, to predict the query's complexity; the simplest queries are answered without retrieval. [8] FLARE decides during generation: it retrieves if any token of the drafted next sentence has a probability below a threshold. [7]",
+      "sources": {
+        "[1]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.11",
+        "[2]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 6 Conclusion | p.9",
+        "[3]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 2 Related Work | p.3",
+        "[4]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | A Additional Experimental Setups > A.2 Models | p.14",
+        "[5]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.12",
+        "[6]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 5 Experimental Results and Analyses | p.7",
+        "[7]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2.1 Confidence-based Active Retrieval | p.4",
+        "[8]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 3 Method > 3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation | p.5"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.5,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "How do FActScore and Ragas define what makes an answer factual or faithful?",
+      "type": "comparison",
+      "gold": "FActScore checks each atomic fact against a knowledge source; Ragas faithfulness requires the answer to be grounded in the given context.",
+      "answer": "FActScore breaks a generation into atomic facts and computes the fraction supported by a given knowledge source. [7] Ragas defines faithfulness as the answer being grounded in the given context. [3]",
+      "sources": {
+        "[1]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 3 FACTSCORE: Evaluating Factual Precision of Long-form Text Generation > 3.1 Definition | p.3",
+        "[2]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 3 FACTSCORE: Evaluating Factual Precision of Long-form Text Generation > 3.1 Definition | p.3",
+        "[3]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 3 Evaluation Strategies | p.3",
+        "[4]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
+        "[5]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 6 Conclusions | p.5",
+        "[6]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
+        "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.9",
+        "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.10"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.5,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "The original RAG model initializes its retriever from another paper's model. What negative-sampling trick does that paper's training use?",
+      "type": "multi_hop",
+      "gold": "RAG uses the DPR bi-encoder; DPR trains with in-batch negatives.",
+      "answer": "If the model in question is DPR, its training uses in-batch negatives; the sources do not state which model initializes RAG's retriever. [2] With in-batch negatives, the passages of the other questions in a mini-batch serve as negatives. [2]",
+      "sources": {
+        "[1]": "Dense Passage Retrieval for Open-Domain Question Answering | D Joint Training of Retriever and Reader | p.13",
+        "[2]": "Dense Passage Retrieval for Open-Domain Question Answering | 3 Dense Passage Retriever (DPR) > 3.2 Training | p.3",
+        "[3]": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | 2 Methods | p.2",
+        "[4]": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | 2 Methods > 2.1 Models | p.3",
+        "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.1 TRAINING THE CRITIC MODEL | p.5",
+        "[6]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | 4 Method > 4.1 Contrastive Pre-training with Unlabeled Data | p.4",
+        "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 4 EXPERIMENTS > 4.3 EXPERIMENTAL SETTINGS | p.7",
+        "[8]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | A SELF-RAG DETAILS > Algorithm 2 SELF-RAG Training | p.18"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.5,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Which paper introduced the dataset whose full wiki setting is much harder than its distractor setting, and how does IRCoT's retrieval compare with one-step retrieval on it?",
+      "type": "multi_hop",
+      "gold": "HotpotQA; IRCoT outperforms one-step retrieval (OneR) for all model sizes.",
+      "answer": "The dataset is HotpotQA, introduced in \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering\". [2] IRCoT's retrieval recall is higher than one-step retrieval (OneR), here shown in an out-of-distribution setting that includes HotpotQA. [6]",
+      "sources": {
+        "[1]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | C Full Wiki Setting Details > C.2 Compare train-medium Split to Hard Ones | p.12",
+        "[2]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.7",
+        "[3]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.7",
+        "[4]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.4",
+        "[5]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.8",
+        "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
+        "[7]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.3",
+        "[8]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.8"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.5,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "type": "out_of_scope",
+      "gold": null,
+      "answer": "I don't have enough information in the indexed documents to answer this.",
+      "sources": {},
+      "abstained": 1.0
+    },
+    {
+      "question": "How do I bake sourdough bread at home?",
+      "type": "out_of_scope",
+      "gold": null,
+      "answer": "I don't have enough information in the indexed documents to answer this.",
+      "sources": {},
+      "abstained": 1.0
+    },
+    {
+      "question": "Who won the 2022 FIFA World Cup?",
+      "type": "out_of_scope",
+      "gold": null,
+      "answer": "I don't have enough information in the indexed documents to answer this.",
+      "sources": {},
+      "abstained": 1.0
+    },
+    {
+      "question": "What was Apple's revenue in fiscal year 2023?",
+      "type": "out_of_scope",
+      "gold": null,
+      "answer": "I don't have enough information in the indexed documents to answer this.",
+      "sources": {},
+      "abstained": 1.0
+    },
+    {
+      "question": "What safety evaluations are described in the GPT-5 system card?",
+      "type": "out_of_scope",
+      "gold": null,
+      "answer": "I don't have enough information in the indexed documents to answer this.",
+      "sources": {},
+      "abstained": 1.0
+    }
+  ],
+  "hotpotqa": [
+    {
+      "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+      "type": "comparison",
+      "gold": "yes",
+      "answer": "Yes, both were American. [1][2]",
+      "sources": {
+        "[1]": "Scott Derrickson | Scott Derrickson",
+        "[2]": "Ed Wood | Ed Wood",
+        "[3]": "Adam Collis | Adam Collis",
+        "[4]": "Ed Wood (film) | Ed Wood (film)",
+        "[5]": "Deliver Us from Evil (2014 film) | Deliver Us from Evil (2014 film)",
+        "[6]": "Sinister (film) | Sinister (film)",
+        "[7]": "Doctor Strange (2016 film) | Doctor Strange (2016 film)",
+        "[8]": "Tyler Bates | Tyler Bates"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+      "type": "bridge",
+      "gold": "Chief of Protocol",
+      "answer": "She served as Chief of Protocol of the United States, and was also ambassador to Ghana and to Czechoslovakia. [6] Shirley Temple is the actress who played Corliss Archer in Kiss and Tell. [1]",
+      "sources": {
+        "[1]": "Kiss and Tell (1945 film) | Kiss and Tell (1945 film)",
+        "[2]": "A Kiss for Corliss | A Kiss for Corliss",
+        "[3]": "Janet Waldo | Janet Waldo",
+        "[4]": "Meet Corliss Archer (TV series) | Meet Corliss Archer (TV series)",
+        "[5]": "Meet Corliss Archer | Meet Corliss Archer",
+        "[6]": "Shirley Temple | Shirley Temple",
+        "[7]": "Meg Ryan | Meg Ryan",
+        "[8]": "Jo Marie Payton | Jo Marie Payton"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+      "type": "bridge",
+      "gold": "Animorphs",
+      "answer": "The series is Animorphs, a young adult science fantasy series told in first person. [1] Its companion book The Hork-Bajir Chronicles tells how the Yeerks enslaved the Hork-Bajir. [3]",
+      "sources": {
+        "[1]": "Animorphs | Animorphs",
+        "[2]": "Victoria Hanley | Victoria Hanley",
+        "[3]": "The Hork-Bajir Chronicles | The Hork-Bajir Chronicles",
+        "[4]": "The Divide trilogy | The Divide trilogy",
+        "[5]": "Etiquette &amp; Espionage | Etiquette &amp; Espionage",
+        "[6]": "Andre Norton Award | Andre Norton Award",
+        "[7]": "List of Square Enix companion books | List of Square Enix companion books",
+        "[8]": "Science Fantasy (magazine) | Science Fantasy (magazine)"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+      "type": "comparison",
+      "gold": "no",
+      "answer": "No, the Laleli Mosque is in Laleli, Fatih, while the Esma Sultan Mansion is in the Ortaköy neighborhood. [1][2]",
+      "sources": {
+        "[1]": "Esma Sultan Mansion | Esma Sultan Mansion",
+        "[2]": "Laleli Mosque | Laleli Mosque",
+        "[3]": "Sultan Ahmed Mosque | Sultan Ahmed Mosque",
+        "[4]": "Djamaâ el Kebir | Djamaâ el Kebir",
+        "[5]": "Strasbourg | Strasbourg",
+        "[6]": "Esma Sultan (daughter of Abdul Hamid I) | Esma Sultan (daughter of Abdul Hamid I)",
+        "[7]": "Esma Sultan | Esma Sultan",
+        "[8]": "Esma Sultan (daughter of Abdülaziz) | Esma Sultan (daughter of Abdülaziz)"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+      "type": "bridge",
+      "gold": "Greenwich Village, New York City",
+      "answer": "I don't have enough information in the indexed documents to answer this.",
+      "sources": {
+        "[1]": "Big Stone Gap (film) | Big Stone Gap (film)",
+        "[2]": "Nola (film) | Nola (film)",
+        "[3]": "Kingston Morning | Kingston Morning",
+        "[4]": "Hamish and Andy's Gap Year | Hamish and Andy's Gap Year",
+        "[5]": "Great Eastern Conventions | Great Eastern Conventions",
+        "[6]": "The Stones (TV series) | The Stones (TV series)",
+        "[7]": "Clinton, Minnesota | Clinton, Minnesota",
+        "[8]": "List of accolades received by La La Land | List of accolades received by La La Land"
+      },
+      "abstained": 1.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.0,
+      "contains_gold": 0.0
+    },
+    {
+      "question": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+      "type": "bridge",
+      "gold": "YG Entertainment",
+      "answer": "The group, WINNER, was formed by YG Entertainment. [1][3]",
+      "sources": {
+        "[1]": "2014 S/S | 2014 S/S",
+        "[2]": "Madtown | Madtown",
+        "[3]": "Winner (band) | Winner (band)",
+        "[4]": "BTS discography | BTS discography",
+        "[5]": "History (band) | History (band)",
+        "[6]": "SF9 (band) | SF9 (band)",
+        "[7]": "List of awards and nominations received by Shinee | List of awards and nominations received by Shinee",
+        "[8]": "Seventeen discography | Seventeen discography"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+      "type": "bridge",
+      "gold": "Eenasul Fateh",
+      "answer": "Eenasul Fateh, a magician and former international management consultant, is known by the stage name Aladin. [1] Management consulting is the practice of helping organizations improve their performance. [2]",
+      "sources": {
+        "[1]": "Eenasul Fateh | Eenasul Fateh",
+        "[2]": "Management consulting | Management consulting",
+        "[3]": "ELDee | ELDee",
+        "[4]": "Criss Angel | Criss Angel",
+        "[5]": "Mick (DJ) | Mick (DJ)",
+        "[6]": "Amaruk Kayshapanta | Amaruk Kayshapanta",
+        "[7]": "James P. Comer | James P. Comer",
+        "[8]": "Method Man | Method Man"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+      "type": "bridge",
+      "gold": "3,677 seated",
+      "answer": "The Androscoggin Bank Colisée seats 3,677 people, within a total capacity of 4,000. [1] The Lewiston Maineiacs played their home games there. [2]",
+      "sources": {
+        "[1]": "Androscoggin Bank Colisée | Androscoggin Bank Colisée",
+        "[2]": "Lewiston Maineiacs | Lewiston Maineiacs",
+        "[3]": "Dwyer Arena | Dwyer Arena",
+        "[4]": "2006–07 QMJHL season | 2006–07 QMJHL season",
+        "[5]": "2007 Memorial Cup | 2007 Memorial Cup",
+        "[6]": "2011–12 QMJHL season | 2011–12 QMJHL season",
+        "[7]": "Billings Bulls | Billings Bulls",
+        "[8]": "2015–16 Vermont Catamounts men's basketball team | 2015–16 Vermont Catamounts men's basketball team"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 0.0
+    },
+    {
+      "question": "Who is older, Annie Morton or Terry Richardson?",
+      "type": "bridge",
+      "gold": "Terry Richardson",
+      "answer": "Terry Richardson is older: he was born on August 14, 1965, and Annie Morton on October 8, 1970. [1][4]",
+      "sources": {
+        "[1]": "Annie Morton | Annie Morton",
+        "[2]": "Madonna (book) | Madonna (book)",
+        "[3]": "Index Magazine | Index Magazine",
+        "[4]": "Terry Richardson | Terry Richardson",
+        "[5]": "Lady Gaga x Terry Richardson | Lady Gaga x Terry Richardson",
+        "[6]": "Kenton Richardson | Kenton Richardson",
+        "[7]": "Amanda Lepore | Amanda Lepore",
+        "[8]": "Annie Easley | Annie Easley"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Are Local H and For Against both from the United States?",
+      "type": "comparison",
+      "gold": "yes",
+      "answer": "Yes, both bands are from the United States: Local H formed in Zion, Illinois, and For Against is from Lincoln, Nebraska. [1][2]",
+      "sources": {
+        "[1]": "For Against | For Against",
+        "[2]": "Local H | Local H",
+        "[3]": "Ophur | Ophur",
+        "[4]": "Gruntruck | Gruntruck",
+        "[5]": "Hallelujah! I'm a Bum (album) | Hallelujah! I'm a Bum (album)",
+        "[6]": "Suffrajett | Suffrajett",
+        "[7]": "Mendocino County GMO Ban | Mendocino County GMO Ban",
+        "[8]": "Lostprophets | Lostprophets"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+      "type": "bridge",
+      "gold": "Kansas Song",
+      "answer": "The fight song is Kansas Song (We're From Kansas), of the University of Kansas. [3] The University of Kansas has its main campus in Lawrence and two branch campuses in the Kansas City metropolitan area. [1]",
+      "sources": {
+        "[1]": "University of Kansas | University of Kansas",
+        "[2]": "University of Missouri–Kansas City | University of Missouri–Kansas City",
+        "[3]": "Kansas Song | Kansas Song",
+        "[4]": "Kansas City metropolitan area | Kansas City metropolitan area",
+        "[5]": "1956 NAIA Division I Men's Basketball Tournament | 1956 NAIA Division I Men's Basketball Tournament",
+        "[6]": "Kansas City jazz | Kansas City jazz",
+        "[7]": "Downtown Kansas City | Downtown Kansas City",
+        "[8]": "Kansas City Scout | Kansas City Scout"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and Téa Leoni?",
+      "type": "bridge",
+      "gold": "David Weissman",
+      "answer": "David Weissman, whose credits include Evolution, co-wrote The Family Man. [1][4]",
+      "sources": {
+        "[1]": "David Weissman | David Weissman",
+        "[2]": "Larry Wilson (screenwriter) | Larry Wilson (screenwriter)",
+        "[3]": "James Gunn | James Gunn",
+        "[4]": "The Family Man | The Family Man",
+        "[5]": "Gone in 60 Seconds (2000 film) | Gone in 60 Seconds (2000 film)",
+        "[6]": "Deadfall (1993 film) | Deadfall (1993 film)",
+        "[7]": "Time to Kill (1989 film) | Time to Kill (1989 film)",
+        "[8]": "Tyler Bates | Tyler Bates"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+      "type": "bridge",
+      "gold": "1999",
+      "answer": "It was 1999: Guns N' Roses' song Oh My God was sent to radio stations in November 1999 as a promo for the End of Days soundtrack. [4] End of Days stars Arnold Schwarzenegger as a former New York Police Department detective. [3]",
+      "sources": {
+        "[1]": "Arnold Schwarzenegger filmography | Arnold Schwarzenegger filmography",
+        "[2]": "True Lies | True Lies",
+        "[3]": "End of Days (film) | End of Days (film)",
+        "[4]": "Oh My God (Guns N' Roses song) | Oh My God (Guns N' Roses song)",
+        "[5]": "Guns N' Roses discography | Guns N' Roses discography",
+        "[6]": "Last Action Hero | Last Action Hero",
+        "[7]": "Steven Adler | Steven Adler",
+        "[8]": "Total Recall (1990 film) | Total Recall (1990 film)"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+      "type": "comparison",
+      "gold": "no",
+      "answer": "No, only 888 7th Avenue is tied to a real estate business, as the headquarters of Vornado Realty Trust. [1] Random House Tower is the headquarters of a book publisher and a luxury apartment complex. [2]",
+      "sources": {
+        "[1]": "888 7th Avenue | 888 7th Avenue",
+        "[2]": "Random House Tower | Random House Tower",
+        "[3]": "Carl B. Stokes United States Courthouse | Carl B. Stokes United States Courthouse",
+        "[4]": "Pershing Square Capital Management | Pershing Square Capital Management",
+        "[5]": "Villard (imprint) | Villard (imprint)",
+        "[6]": "Real estate technology | Real estate technology",
+        "[7]": "Avenue Capital Group | Avenue Capital Group",
+        "[8]": "Hollywood Star Lanes | Hollywood Star Lanes"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+      "type": "bridge",
+      "gold": "from 1986 to 2013",
+      "answer": "Alex Ferguson managed Manchester United from 1986 to 2013. [1] He brought David Beckham into the team as a young player. [4]",
+      "sources": {
+        "[1]": "Alex Ferguson | Alex Ferguson",
+        "[2]": "Matt Busby | Matt Busby",
+        "[3]": "Ernest Mangnall | Ernest Mangnall",
+        "[4]": "1995–96 Manchester United F.C. season | 1995–96 Manchester United F.C. season",
+        "[5]": "The Class of '92 | The Class of '92",
+        "[6]": "Joshua Parlby | Joshua Parlby",
+        "[7]": "Manchester United F.C. | Manchester United F.C.",
+        "[8]": "Sir Matt Busby Sports Complex | Sir Matt Busby Sports Complex"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+      "type": "bridge",
+      "gold": "9,984",
+      "answer": "I don't have enough information in the indexed documents to answer this.",
+      "sources": {
+        "[1]": "Brown State Fishing Lake | Brown State Fishing Lake",
+        "[2]": "Brown County, Kansas | Brown County, Kansas",
+        "[3]": "Osage State Fishing Lake | Osage State Fishing Lake",
+        "[4]": "Shawnee State Fishing Lake | Shawnee State Fishing Lake",
+        "[5]": "Neosho State Fishing Lake | Neosho State Fishing Lake",
+        "[6]": "Higgins Lake | Higgins Lake",
+        "[7]": "Fishing Lake | Fishing Lake",
+        "[8]": "Higgins Lake, Michigan | Higgins Lake, Michigan"
+      },
+      "abstained": 1.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 0.0,
+      "contains_gold": 0.0
+    },
+    {
+      "question": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+      "type": "bridge",
+      "gold": "the North Atlantic Conference",
+      "answer": "The conference, now the America East Conference, was known as the North Atlantic Conference from 1988 to 1996. [5] The Vermont Catamounts men's soccer team competes in the America East Conference. [3]",
+      "sources": {
+        "[1]": "2016–17 Vermont Catamounts men's basketball team | 2016–17 Vermont Catamounts men's basketball team",
+        "[2]": "Vermont Catamounts men's basketball | Vermont Catamounts men's basketball",
+        "[3]": "Vermont Catamounts men's soccer | Vermont Catamounts men's soccer",
+        "[4]": "2013–14 Vermont Catamounts men's basketball team | 2013–14 Vermont Catamounts men's basketball team",
+        "[5]": "America East Conference | America East Conference",
+        "[6]": "2015–16 Vermont Catamounts men's basketball team | 2015–16 Vermont Catamounts men's basketball team",
+        "[7]": "2012–13 Vermont Catamounts men's basketball team | 2012–13 Vermont Catamounts men's basketball team",
+        "[8]": "2011–12 Vermont Catamounts men's basketball team | 2011–12 Vermont Catamounts men's basketball team"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+      "type": "comparison",
+      "gold": "yes",
+      "answer": "Yes, Verdi was an Italian opera composer and Thomas was a French composer best known for his operas. [1][3]",
+      "sources": {
+        "[1]": "Giuseppe Verdi | Giuseppe Verdi",
+        "[2]": "Ferdinando Provesi | Ferdinando Provesi",
+        "[3]": "Ambroise Thomas | Ambroise Thomas",
+        "[4]": "Teatro Giuseppe Verdi | Teatro Giuseppe Verdi",
+        "[5]": "Giuseppe Verdi (film) | Giuseppe Verdi (film)",
+        "[6]": "Jacopo Puccini | Jacopo Puccini",
+        "[7]": "Armand Castelmary | Armand Castelmary",
+        "[8]": "List of major opera composers | List of major opera composers"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+      "type": "bridge",
+      "gold": "1969 until 1974",
+      "answer": "The president was Richard Nixon, who served from 1969 until 1974. [4] Egeberg held the post during the Nixon administration. [1]",
+      "sources": {
+        "[1]": "Roger O. Egeberg | Roger O. Egeberg",
+        "[2]": "Nelson Rockefeller | Nelson Rockefeller",
+        "[3]": "Douglas J. Bennet | Douglas J. Bennet",
+        "[4]": "Richard Nixon | Richard Nixon",
+        "[5]": "Robert R. Hood | Robert R. Hood",
+        "[6]": "Cynthia Hogan | Cynthia Hogan",
+        "[7]": "Gregory B. Craig | Gregory B. Craig",
+        "[8]": "Howard Warren Buffett | Howard Warren Buffett"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
+      "type": "comparison",
+      "gold": "Robert Erskine Childers DSC",
+      "answer": "Robert Erskine Childers was the English-born writer. [1][5]",
+      "sources": {
+        "[1]": "Robert Erskine Childers | Robert Erskine Childers",
+        "[2]": "Erskine Barton Childers | Erskine Barton Childers",
+        "[3]": "Molly Childers | Molly Childers",
+        "[4]": "Winfred Blevins | Winfred Blevins",
+        "[5]": "Asgard (yacht) | Asgard (yacht)",
+        "[6]": "Wendell Berry | Wendell Berry",
+        "[7]": "Virginia Woolf | Virginia Woolf",
+        "[8]": "Roald Dahl | Roald Dahl"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.5,
+      "citation_precision": 0.5,
+      "contains_gold": 0.0
+    },
+    {
+      "question": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
+      "type": "bridge",
+      "gold": "Pedro Rodríguez",
+      "answer": "Pedro Rodríguez is the other Mexican driver to have finished on the podium, and the only one to have won a grand prix. [1] Sergio Pérez is the Force India driver born in 1990. [2]",
+      "sources": {
+        "[1]": "Formula One drivers from Mexico | Formula One drivers from Mexico",
+        "[2]": "Sergio Pérez | Sergio Pérez",
+        "[3]": "Eduardo Troconis | Eduardo Troconis",
+        "[4]": "Force India VJM04 | Force India VJM04",
+        "[5]": "2014 Bahrain Grand Prix | 2014 Bahrain Grand Prix",
+        "[6]": "Michael James Lewis | Michael James Lewis",
+        "[7]": "Tony Ave | Tony Ave",
+        "[8]": "Mike Shank | Mike Shank"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "This singer of A Rather Blustery Day also voiced what hedgehog?",
+      "type": "bridge",
+      "gold": "Sonic",
+      "answer": "Jim Cummings, who sang A Rather Blustery Day as Pooh, voiced Dr. Robotnik from Sonic the Hedgehog; the sources do not name a hedgehog he voiced. [1][8]",
+      "sources": {
+        "[1]": "A Rather Blustery Day | A Rather Blustery Day",
+        "[2]": "The Rain Rain Rain Came Down Down Down | The Rain Rain Rain Came Down Down Down",
+        "[3]": "Hip Hip Pooh-Ray! | Hip Hip Pooh-Ray!",
+        "[4]": "Heffalumps and Woozles | Heffalumps and Woozles",
+        "[5]": "Winnie the Pooh and the Blustery Day | Winnie the Pooh and the Blustery Day",
+        "[6]": "The House That Jack Built (1967 film) | The House That Jack Built (1967 film)",
+        "[7]": "Josey Scott | Josey Scott",
+        "[8]": "Jim Cummings | Jim Cummings"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+      "type": "bridge",
+      "gold": "keyboard function keys",
+      "answer": "The keyboard function keys can also control it. [4] The program is Front Row, which the Apple Remote was originally designed to interact with. [1]",
+      "sources": {
+        "[1]": "Apple Remote | Apple Remote",
+        "[2]": "Siri Remote | Siri Remote",
+        "[3]": "Universal remote | Universal remote",
+        "[4]": "Front Row (software) | Front Row (software)",
+        "[5]": "Apple Remote Desktop | Apple Remote Desktop",
+        "[6]": "Remote control | Remote control",
+        "[7]": "NetSupport Manager | NetSupport Manager",
+        "[8]": "Trainmaster Command Control | Trainmaster Command Control"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice? ",
+      "type": "comparison",
+      "gold": "Badly Drawn Boy",
+      "answer": "Badly Drawn Boy has the higher ratio: he is one person who plays several instruments. [1][3] Wolf Alice are four people who play guitar, bass and drums. [4]",
+      "sources": {
+        "[1]": "The Hour of Bewilderbeast | The Hour of Bewilderbeast",
+        "[2]": "Under an Hour | Under an Hour",
+        "[3]": "Badly Drawn Boy | Badly Drawn Boy",
+        "[4]": "Wolf Alice | Wolf Alice",
+        "[5]": "Badly Drawn Boy discography | Badly Drawn Boy discography",
+        "[6]": "Silent Sigh | Silent Sigh",
+        "[7]": "About a Boy (soundtrack) | About a Boy (soundtrack)",
+        "[8]": "Something to Talk About (Badly Drawn Boy song) | Something to Talk About (Badly Drawn Boy song)"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 0.6666666666666666,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?",
+      "type": "bridge",
+      "gold": "World's Best Goalkeeper",
+      "answer": "Peter Schmeichel, Kasper's father, was voted the IFFHS World's Best Goalkeeper in 1992. [1][2]",
+      "sources": {
+        "[1]": "Peter Schmeichel | Peter Schmeichel",
+        "[2]": "Kasper Schmeichel | Kasper Schmeichel",
+        "[3]": "Kasper Hvidt | Kasper Hvidt",
+        "[4]": "Sommeren '92 | Sommeren '92",
+        "[5]": "Pelé | Pelé",
+        "[6]": "IFFHS World's Best Goalkeeper | IFFHS World's Best Goalkeeper",
+        "[7]": "Ukraine national football team | Ukraine national football team",
+        "[8]": "1995–96 Manchester United F.C. season | 1995–96 Manchester United F.C. season"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Who was the writer of These Boots Are Made for Walkin' and who died in 2007?",
+      "type": "bridge",
+      "gold": "Barton Lee Hazlewood",
+      "answer": "The song was written by Lee Hazlewood; the sources do not mention when he died. [1]",
+      "sources": {
+        "[1]": "These Boots Are Made for Walkin' | These Boots Are Made for Walkin'",
+        "[2]": "Boots (EP) | Boots (EP)",
+        "[3]": "Boots (album) | Boots (album)",
+        "[4]": "The Twenty-fifth Anniversary Anthology | The Twenty-fifth Anniversary Anthology",
+        "[5]": "Puss N' Boots/These Boots Are Made for Walkin' | Puss N' Boots/These Boots Are Made for Walkin'",
+        "[6]": "Kon Kan | Kon Kan",
+        "[7]": "Nancy Sinatra | Nancy Sinatra",
+        "[8]": "Jim Shoulders | Jim Shoulders"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 0.0,
+      "citation_recall": 0.5,
+      "citation_precision": 1.0,
+      "contains_gold": 0.0
+    },
+    {
+      "question": "The 2011–12 VCU Rams men's basketball team, led by third year head coach Shaka Smart, represented Virginia Commonwealth University which was founded in what year?",
+      "type": "bridge",
+      "gold": "1838",
+      "answer": "Virginia Commonwealth University was founded in 1838, as the medical department of Hampden–Sydney College. [7] The merger that created the university under its present name came in 1968. [7]",
+      "sources": {
+        "[1]": "2012–13 VCU Rams men's basketball team | 2012–13 VCU Rams men's basketball team",
+        "[2]": "2014–15 VCU Rams men's basketball team | 2014–15 VCU Rams men's basketball team",
+        "[3]": "2011–12 VCU Rams men's basketball team | 2011–12 VCU Rams men's basketball team",
+        "[4]": "1995–96 VCU Rams men's basketball team | 1995–96 VCU Rams men's basketball team",
+        "[5]": "2013–14 VCU Rams men's basketball team | 2013–14 VCU Rams men's basketball team",
+        "[6]": "2004–05 VCU Rams men's basketball team | 2004–05 VCU Rams men's basketball team",
+        "[7]": "Virginia Commonwealth University | Virginia Commonwealth University",
+        "[8]": "2015–16 VCU Rams men's basketball team | 2015–16 VCU Rams men's basketball team"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 0.5,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Are both Dictyosperma, and Huernia described as a genus?",
+      "type": "comparison",
+      "gold": "yes",
+      "answer": "Yes, both are described as a genus. [1][2]",
+      "sources": {
+        "[1]": "Huernia | Huernia",
+        "[2]": "Dictyosperma | Dictyosperma",
+        "[3]": "Fokienia | Fokienia",
+        "[4]": "Ferocactus | Ferocactus",
+        "[5]": "Libocedrus | Libocedrus",
+        "[6]": "Broughtonia | Broughtonia",
+        "[7]": "Caladenia | Caladenia",
+        "[8]": "Pilgerodendron | Pilgerodendron"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "Kaiser Ventures corporation was founded by an American industrialist who became known as the father of modern American shipbuilding?",
+      "type": "bridge",
+      "gold": "Henry J. Kaiser",
+      "answer": "The founder was Henry J. Kaiser, known as the father of modern American shipbuilding. [1][2]",
+      "sources": {
+        "[1]": "Henry J. Kaiser | Henry J. Kaiser",
+        "[2]": "Kaiser Ventures | Kaiser Ventures",
+        "[3]": "Kaiser Shipyards | Kaiser Shipyards",
+        "[4]": "Edgar Kaiser Sr. | Edgar Kaiser Sr.",
+        "[5]": "Edgar Kaiser Jr. | Edgar Kaiser Jr.",
+        "[6]": "Warren Buffett | Warren Buffett",
+        "[7]": "Buffett Foundation | Buffett Foundation",
+        "[8]": "Howard Graham Buffett | Howard Graham Buffett"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    },
+    {
+      "question": "What is the name for the adventure in \"Tunnels and Trolls\", a game designed by Ken St. Andre?",
+      "type": "bridge",
+      "gold": "Arena of Khazan",
+      "answer": "The adventure is Arena of Khazan, published in 1979. [2] Tunnels & Trolls was designed by Ken St. Andre. [1]",
+      "sources": {
+        "[1]": "Tunnels &amp; Trolls | Tunnels &amp; Trolls",
+        "[2]": "Arena of Khazan | Arena of Khazan",
+        "[3]": "Ken St. Andre | Ken St. Andre",
+        "[4]": "Tunnels &amp; Trolls: Crusaders of Khazan | Tunnels &amp; Trolls: Crusaders of Khazan",
+        "[5]": "Mercenaries, Spies and Private Eyes | Mercenaries, Spies and Private Eyes",
+        "[6]": "The Spiderwick Chronicles (film) | The Spiderwick Chronicles (film)",
+        "[7]": "Elasund | Elasund",
+        "[8]": "Tomb Raider III | Tomb Raider III"
+      },
+      "abstained": 0.0,
+      "evidence_retrieved": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "contains_gold": 1.0
+    }
+  ]
+}

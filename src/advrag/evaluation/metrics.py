@@ -14,13 +14,14 @@ For a question with n evidence items and a ranked list of chunks:
 from __future__ import annotations
 
 import math
+import re
 import statistics
 import time
 from collections import defaultdict
 from collections.abc import Sequence
 
 from advrag.core.interfaces import Retriever
-from advrag.core.models import Chunk
+from advrag.core.models import Answer, Chunk, normalize
 from advrag.evaluation.datasets import EvalQuestion, is_relevant
 
 
@@ -74,6 +75,47 @@ def evaluate(
     }
     summary["all"]["latency_ms_median"] = statistics.median(latencies)
     return summary
+
+
+def contains_answer(text: str, gold: str) -> bool:
+    """Whether a short gold answer appears in the answer text as whole words (punctuation
+    ignored). A yes/no gold answer must be the first word, where the prompt asks for it."""
+
+    def words(t: str) -> str:
+        return " ".join(re.sub(r"[^\w\s]", " ", normalize(t)).split())
+
+    if words(gold) in ("yes", "no"):
+        return words(text).split()[:1] == [words(gold)]
+    return f" {words(gold)} " in f" {words(text)} "
+
+
+def score_answer(
+    answer: Answer, sources: Sequence[Chunk], question: EvalQuestion
+) -> dict[str, float]:
+    """Citation quality of one answer to an answerable question.
+
+    * evidence_retrieved  - 1 if every evidence item was among the sources shown to the LLM.
+    * citation_recall     - fraction of the evidence items covered by the cited chunks.
+    * citation_precision  - fraction of the cited chunks that contain labelled evidence (a lower
+                            bound: a chunk can support a claim without being the labelled one).
+                            Left out when nothing is cited.
+    """
+    cited_ids = {c.chunk_id for c in answer.citations}
+    cited = [c for c in sources if c.id in cited_ids]
+
+    def coverage(chunks: Sequence[Chunk]) -> float:
+        found = sum(any(is_relevant(c, ev) for c in chunks) for ev in question.evidence)
+        return found / len(question.evidence)
+
+    scores = {
+        "abstained": float(answer.abstained),
+        "evidence_retrieved": float(coverage(sources) == 1),
+        "citation_recall": coverage(cited),
+    }
+    if cited:
+        hits = sum(any(is_relevant(c, ev) for ev in question.evidence) for c in cited)
+        scores["citation_precision"] = hits / len(cited)
+    return scores
 
 
 def markdown_table(

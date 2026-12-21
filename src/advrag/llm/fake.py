@@ -8,6 +8,7 @@ import math
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
+from advrag.core.models import stable_id
 from advrag.core.registry import LLM_CLIENTS
 from advrag.llm.types import LLMRequest, LLMResponse, TokenUsage
 
@@ -69,6 +70,9 @@ def replay(path: Path) -> Responder:
     Lets LLM-dependent stages be developed and evaluated offline: the responses in ``path`` were
     written ahead of time (JSONL lines of {"tag", "input", "output"}), and a request whose key was
     never recorded fails loudly instead of being answered with something made up.
+
+    Long inputs (answer prompts, which contain all retrieved sources) are recorded as the
+    ``stable_id`` hash of the message, so a recording is only served for the exact same sources.
     """
     recorded: dict[tuple[str, str], str] = {}
     with path.open(encoding="utf-8") as f:
@@ -78,9 +82,10 @@ def replay(path: Path) -> Responder:
                 recorded[(row["tag"], row["input"])] = row["output"]
 
     def respond(request: LLMRequest) -> str:
-        key = (request.tag, request.messages[-1].content)
-        if key not in recorded:
-            raise KeyError(f"No recorded {request.tag!r} response for: {key[1][:80]!r}")
-        return recorded[key]
+        content = request.messages[-1].content
+        for key in (content, stable_id(content)):
+            if (request.tag, key) in recorded:
+                return recorded[(request.tag, key)]
+        raise KeyError(f"No recorded {request.tag!r} response for: {content[:80]!r}")
 
     return respond

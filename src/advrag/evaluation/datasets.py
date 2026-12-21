@@ -39,14 +39,10 @@ class EvalQuestion(_Frozen):
     source: str
 
 
-def normalize(text: str) -> str:
-    return " ".join(text.lower().split())
-
-
 def is_relevant(chunk: Chunk, evidence: Evidence) -> bool:
     if chunk.document_id != evidence.document_id:
         return False
-    return evidence.quote is None or normalize(evidence.quote) in normalize(chunk.text)
+    return evidence.quote is None or chunk.contains(evidence.quote)
 
 
 def load_questions(path: Path) -> list[EvalQuestion]:

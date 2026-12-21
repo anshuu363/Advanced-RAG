@@ -35,6 +35,11 @@ def stable_id(*parts: str, length: int = 16) -> str:
     return digest[:length]
 
 
+def normalize(text: str) -> str:
+    """Lower-case and collapse whitespace, for comparing quotes with source text."""
+    return " ".join(text.lower().split())
+
+
 def utc_now() -> datetime:
     return datetime.now(UTC)
 
@@ -149,6 +154,10 @@ class Chunk(_Frozen):
     @staticmethod
     def make_id(document_id: str, chunk_index: int, text: str) -> str:
         return stable_id(document_id, str(chunk_index), text)
+
+    def contains(self, quote: str) -> bool:
+        """Whether ``quote`` appears verbatim in this chunk (case and spacing ignored)."""
+        return normalize(quote) in normalize(self.text)
 
 
 class RetrievalSource(StrEnum):
