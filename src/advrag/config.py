@@ -83,8 +83,13 @@ class RetrievalSettings(_Section):
     query_prefix: str = "Represent this sentence for searching relevant passages: "
     reranker_model: str | None = "Xenova/ms-marco-MiniLM-L-6-v2"
     """Cross-encoder used to re-order the candidates; null disables reranking."""
+    reranker_file: str = "onnx/model_quantized.onnx"
+    """Which ONNX export to run: int8-quantised, or "onnx/model.onnx" for full precision (twice as
+    slow for almost the same quality, see Phase 7)."""
     candidates: int = Field(default=30, gt=0)
-    """How many results each first-stage retriever returns for fusion and reranking."""
+    """How many results each first-stage retriever returns for fusion."""
+    rerank_depth: int = Field(default=30, gt=0)
+    """How many fused candidates the cross-encoder scores; this sets most of the search time."""
     rrf_k: int = Field(default=60, gt=0)
     qdrant_url: str | None = None
     """Qdrant server URL; when null, Qdrant runs embedded and persists to qdrant_path."""

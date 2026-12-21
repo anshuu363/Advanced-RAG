@@ -24,7 +24,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 | 4 | Query understanding (routing, rewriting, decomposition, HyDE) | ✅ |
 | 5 | Grounded generation with citations | ✅ |
 | 6 | Adaptive retrieval and self-correction (follow-up searches, claim verification) | ✅ |
-| 7 | Efficiency (caching, async, latency/cost tracking) | ⏳ |
+| 7 | Efficiency (caching, async, latency/cost tracking) | ✅ |
 | 8 | End-to-end evaluation and ablations | ⏳ |
 | 9 | API and UI | ⏳ |
 
@@ -65,6 +65,7 @@ src/advrag/
   pipeline.py             analysis -> retrieval -> cited answer -> verify, retry if incomplete
   llm/types.py            provider-neutral LLM request/response types
   llm/budgeted.py         budget-enforcing LLM wrapper
+  llm/cached.py           disk cache: an identical request is never paid for twice
   llm/fake.py             deterministic LLM for tests; replay() serves recorded responses
   observability/cost.py   pricing, cost ledger, budget guard
   observability/tracing.py  span-based tracing
@@ -92,6 +93,7 @@ uv run python scripts/prepare_hotpotqa.py        # HotpotQA subset -> corpus + q
 uv run python scripts/evaluate_retrieval.py      # metrics table -> results/retrieval.md
 uv run python scripts/evaluate_query_understanding.py  # -> results/query_understanding.md
 uv run python scripts/evaluate_generation.py     # cited answers -> results/generation.md
+uv run python scripts/evaluate_efficiency.py     # reranker speed vs quality -> results/efficiency.md
 ```
 
 No paid LLM calls yet: LLM stages are evaluated with responses recorded offline in

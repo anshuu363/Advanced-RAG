@@ -8,9 +8,9 @@
         "answer": "FLARE uses the draft to decide whether to retrieve: a confident sentence is accepted as it is. [1] If the model is not confident, the draft is used to form search queries, documents are retrieved, and the sentence is regenerated. [1] Retrieval is triggered when any token's probability falls below a threshold. [1]",
         "sources": {
           "[1]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2.1 Confidence-based Active Retrieval | p.4",
-          "[2]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
-          "[3]": "Active Retrieval Augmented Generation | 1 Introduction | p.2",
-          "[4]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
+          "[2]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
+          "[3]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
+          "[4]": "Active Retrieval Augmented Generation | 1 Introduction | p.2",
           "[5]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3",
           "[6]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
           "[7]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.5",
@@ -37,7 +37,7 @@
           "[5]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.2 Technical details | p.9",
           "[6]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.3 Pre-training loss and tasks | p.11",
           "[7]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | A Training details and additional results > A.3 KILT | p.32",
-          "[8]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | D Zero-shot Evaluation Tasks > D.9 Fact Checking | p.19"
+          "[8]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 1 Introduction | p.2"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -60,7 +60,7 @@
           "[5]": "C-Pack: Packed Resources For General Chinese Embeddings | 3.1 Benchmark: C-MTEB | p.4",
           "[6]": "C-Pack: Packed Resources For General Chinese Embeddings | 4 EXPERIMENTS | p.6",
           "[7]": "C-Pack: Packed Resources For General Chinese Embeddings | 4.2 Detailed Analysis | p.7",
-          "[8]": "C-Pack: Packed Resources For General Chinese Embeddings | 1 INTRODUCTION | p.2"
+          "[8]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | 5 Experiments > 5.2 Evaluation Datasets | p.5"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -82,8 +82,8 @@
           "[4]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.7",
           "[5]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.5 Top- k Re-ranking with ColBERT | p.5",
           "[6]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.5 Top- k Re-ranking with ColBERT | p.5",
-          "[7]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.1 Methodology | p.6",
-          "[8]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.8"
+          "[7]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.8",
+          "[8]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.1 Methodology | p.6"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -97,11 +97,11 @@
         "question": "What component does CRAG use to judge the quality of retrieved documents?",
         "type": "factoid",
         "gold": "A lightweight retrieval evaluator that returns a confidence degree used to trigger different actions.",
-        "answer": "CRAG uses a lightweight retrieval evaluator. [2][5] The evaluator is a fine-tuned T5-large model. [4] Its confidence score triggers one of three actions: Correct, Incorrect or Ambiguous. [2]",
+        "answer": "CRAG uses a lightweight retrieval evaluator. [3][5] The evaluator is a fine-tuned T5-large model. [4] Its confidence score triggers one of three actions: Correct, Incorrect or Ambiguous. [3]",
         "sources": {
           "[1]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.4",
-          "[2]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
-          "[3]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.1 Overview of Model Inference | p.3",
+          "[2]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.1 Overview of Model Inference | p.3",
+          "[3]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
           "[4]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.4",
           "[5]": "Corrective Retrieval Augmented Generation | Abstract | p.1",
           "[6]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.3",
@@ -129,7 +129,7 @@
           "[5]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.2 Evaluation of Estimators | p.7",
           "[6]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.2 Evaluation of Estimators | p.7",
           "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.1 Model | p.6",
-          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.9"
+          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | B Details in Estimators > B.5 Feasibility in applying FACTSCORE to other domains | p.19"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -150,9 +150,9 @@
           "[3]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | A Data Collection Details > A.2 Further Data Collection Details | p.11",
           "[4]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection | p.2",
           "[5]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection | p.3",
-          "[6]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 4 Dataset Analysis | p.4",
-          "[7]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 1 Introduction | p.1",
-          "[8]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | Abstract | p.1"
+          "[6]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection > Algorithm 1 Overall data collection procedure | p.3",
+          "[7]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 4 Dataset Analysis | p.6",
+          "[8]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 4 Dataset Analysis | p.4"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -173,9 +173,9 @@
           "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.5",
           "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 4 Experimental Setup > 4.1 Models | p.5",
           "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 4 Experimental Setup > 4.1 Models | p.5",
-          "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Abstract | p.1",
+          "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 6 Conclusions | p.9",
           "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
-          "[8]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 6 Conclusions | p.9"
+          "[8]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Abstract | p.1"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -219,8 +219,8 @@
           "[3]": "Precise Zero-Shot Dense Retrieval without Relevance Labels | 4 Experiments > 4.4 Multilingual Retrieval | p.6",
           "[4]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 5 Results and Analysis | p.7",
           "[5]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | B Implementation Details | p.15",
-          "[6]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6",
-          "[7]": "Lost in the Middle: How Language Models Use Long Contexts | 5 Is More Context Is Always Better? A Case Study With Open-Domain QA | p.9",
+          "[6]": "Lost in the Middle: How Language Models Use Long Contexts | 5 Is More Context Is Always Better? A Case Study With Open-Domain QA | p.9",
+          "[7]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6",
           "[8]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6"
         },
         "abstained": 0.0,
@@ -265,8 +265,8 @@
           "[3]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
           "[4]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
           "[5]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | Abstract | p.1",
-          "[6]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 3 Evaluation Strategies | p.3",
-          "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | C Editing Experiments > C.3 Results | p.22",
+          "[6]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | C Editing Experiments > C.3 Results | p.22",
+          "[7]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 3 Evaluation Strategies | p.3",
           "[8]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 4 The WikiEval Dataset | p.4"
         },
         "abstained": 0.0,
@@ -281,13 +281,13 @@
         "question": "What are Self-RAG's special reflection tokens for?",
         "type": "factoid",
         "gold": "They signal whether retrieval is needed and judge the output's relevance, support and completeness.",
-        "answer": "Reflection tokens signal the need for retrieval or confirm the output's relevance, support or completeness. [4] They are divided into retrieval tokens and critique tokens. [2]",
+        "answer": "Reflection tokens signal the need for retrieval or confirm the output's relevance, support or completeness. [4] They are divided into retrieval tokens and critique tokens. [5]",
         "sources": {
           "[1]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
-          "[2]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
-          "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
+          "[2]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
+          "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.2",
           "[4]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.3",
-          "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.2",
+          "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
           "[6]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | A SELF-RAG DETAILS > A.1 REFLECTION TOKENS. | p.17",
           "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.3 SELF-RAG INFERENCE | p.6",
           "[8]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.2 TRAINING THE GENERATOR MODEL | p.5"
@@ -331,9 +331,9 @@
         "sources": {
           "[1]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
           "[2]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
-          "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
-          "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.6",
-          "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
+          "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
+          "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
+          "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.6",
           "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
           "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Limitations | p.9",
           "[8]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3"
@@ -358,11 +358,11 @@
           "[1]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.3 Results | p.7",
           "[2]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.3",
           "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
-          "[4]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
-          "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
-          "[6]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 4 EXPERIMENTS > 5.2 ANALYSIS | p.9",
-          "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
-          "[8]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.3 Results | p.8"
+          "[4]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
+          "[5]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
+          "[6]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
+          "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 4 EXPERIMENTS > 5.2 ANALYSIS | p.9",
+          "[8]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.6 Robustness to Retrieval Performance | p.9"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -379,14 +379,14 @@
         "question": "How do Adaptive-RAG and FLARE decide whether retrieval is needed?",
         "type": "comparison",
         "gold": "Adaptive-RAG classifies query complexity up front; FLARE retrieves during generation when the model is not confident in its next sentence.",
-        "answer": "Adaptive-RAG uses a trained classifier, a smaller language model, to predict the query's complexity; the simplest queries are answered without retrieval. [5]",
+        "answer": "Adaptive-RAG uses a trained classifier, a smaller language model, to predict the query's complexity; the simplest queries are answered without retrieval. [6]",
         "sources": {
           "[1]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.11",
           "[2]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | A Additional Experimental Setups > A.2 Models | p.14",
           "[3]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 6 Conclusion | p.9",
           "[4]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 2 Related Work | p.3",
-          "[5]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 3 Method > 3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation | p.5",
-          "[6]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.12",
+          "[5]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.12",
+          "[6]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 3 Method > 3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation | p.5",
           "[7]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 5 Experimental Results and Analyses | p.7",
           "[8]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3"
         },
@@ -413,7 +413,7 @@
           "[5]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
           "[6]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.9",
           "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.10",
-          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | Abstract | p.1"
+          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 1 Introduction | p.1"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -453,14 +453,14 @@
         "question": "Which paper introduced the dataset whose full wiki setting is much harder than its distractor setting, and how does IRCoT's retrieval compare with one-step retrieval on it?",
         "type": "multi_hop",
         "gold": "HotpotQA; IRCoT outperforms one-step retrieval (OneR) for all model sizes.",
-        "answer": "The dataset is HotpotQA, introduced in \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering\". [1] IRCoT's retrieval recall is higher than one-step retrieval (OneR), here shown in an out-of-distribution setting that includes HotpotQA. [5]",
+        "answer": "The dataset is HotpotQA, introduced in \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering\". [1] IRCoT's retrieval recall is higher than one-step retrieval (OneR), here shown in an out-of-distribution setting that includes HotpotQA. [6]",
         "sources": {
           "[1]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.7",
           "[2]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.7",
           "[3]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.8",
           "[4]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.4",
-          "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
-          "[6]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.3",
+          "[5]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.3",
+          "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
           "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.8",
           "[8]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | C Full Wiki Setting Details > C.2 Compare train-medium Split to Hard Ones | p.12"
         },
@@ -480,7 +480,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -491,7 +491,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -502,7 +502,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -513,7 +513,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -524,7 +524,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       }
     ],
@@ -536,9 +536,9 @@
         "answer": "FLARE uses the draft to decide whether to retrieve: a confident sentence is accepted as it is. [1] If the model is not confident, the draft is used to form search queries, documents are retrieved, and the sentence is regenerated. [1] Retrieval is triggered when any token's probability falls below a threshold. [1]",
         "sources": {
           "[1]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2.1 Confidence-based Active Retrieval | p.4",
-          "[2]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
-          "[3]": "Active Retrieval Augmented Generation | 1 Introduction | p.2",
-          "[4]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
+          "[2]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
+          "[3]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
+          "[4]": "Active Retrieval Augmented Generation | 1 Introduction | p.2",
           "[5]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3",
           "[6]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
           "[7]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.5",
@@ -565,7 +565,7 @@
           "[5]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.2 Technical details | p.9",
           "[6]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 4 Experiments > 4.3 Pre-training loss and tasks | p.11",
           "[7]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | A Training details and additional results > A.3 KILT | p.32",
-          "[8]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | D Zero-shot Evaluation Tasks > D.9 Fact Checking | p.19"
+          "[8]": "Atlas: Few-shot Learning with Retrieval Augmented Language Models | 1 Introduction | p.2"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -588,7 +588,7 @@
           "[5]": "C-Pack: Packed Resources For General Chinese Embeddings | 3.1 Benchmark: C-MTEB | p.4",
           "[6]": "C-Pack: Packed Resources For General Chinese Embeddings | 4 EXPERIMENTS | p.6",
           "[7]": "C-Pack: Packed Resources For General Chinese Embeddings | 4.2 Detailed Analysis | p.7",
-          "[8]": "C-Pack: Packed Resources For General Chinese Embeddings | 1 INTRODUCTION | p.2"
+          "[8]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | 5 Experiments > 5.2 Evaluation Datasets | p.5"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -610,8 +610,8 @@
           "[4]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.7",
           "[5]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.5 Top- k Re-ranking with ColBERT | p.5",
           "[6]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 3.5 Top- k Re-ranking with ColBERT | p.5",
-          "[7]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.1 Methodology | p.6",
-          "[8]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.8"
+          "[7]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.2 Qality–Cost Tradeoff: Top- k Re-ranking | p.8",
+          "[8]": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT | 4.1 Methodology | p.6"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -625,11 +625,11 @@
         "question": "What component does CRAG use to judge the quality of retrieved documents?",
         "type": "factoid",
         "gold": "A lightweight retrieval evaluator that returns a confidence degree used to trigger different actions.",
-        "answer": "CRAG uses a lightweight retrieval evaluator. [2][5] The evaluator is a fine-tuned T5-large model. [4] Its confidence score triggers one of three actions: Correct, Incorrect or Ambiguous. [2]",
+        "answer": "CRAG uses a lightweight retrieval evaluator. [3][5] The evaluator is a fine-tuned T5-large model. [4] Its confidence score triggers one of three actions: Correct, Incorrect or Ambiguous. [3]",
         "sources": {
           "[1]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.4",
-          "[2]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
-          "[3]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.1 Overview of Model Inference | p.3",
+          "[2]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.1 Overview of Model Inference | p.3",
+          "[3]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
           "[4]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.4",
           "[5]": "Corrective Retrieval Augmented Generation | Abstract | p.1",
           "[6]": "Corrective Retrieval Augmented Generation | 4 CRAG > 4.2 Retrieval Evaluator | p.3",
@@ -657,7 +657,7 @@
           "[5]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.2 Evaluation of Estimators | p.7",
           "[6]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.2 Evaluation of Estimators | p.7",
           "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 4 Estimating FACTSCORE for Automatic Evaluation > 4.1 Model | p.6",
-          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.9"
+          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | B Details in Estimators > B.5 Feasibility in applying FACTSCORE to other domains | p.19"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -678,9 +678,9 @@
           "[3]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | A Data Collection Details > A.2 Further Data Collection Details | p.11",
           "[4]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection | p.2",
           "[5]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection | p.3",
-          "[6]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 4 Dataset Analysis | p.4",
-          "[7]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 1 Introduction | p.1",
-          "[8]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | Abstract | p.1"
+          "[6]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 2 Data Collection > Algorithm 1 Overall data collection procedure | p.3",
+          "[7]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 4 Dataset Analysis | p.6",
+          "[8]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 4 Dataset Analysis | p.4"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -701,9 +701,9 @@
           "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.5",
           "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 4 Experimental Setup > 4.1 Models | p.5",
           "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 4 Experimental Setup > 4.1 Models | p.5",
-          "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Abstract | p.1",
+          "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 6 Conclusions | p.9",
           "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
-          "[8]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 6 Conclusions | p.9"
+          "[8]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Abstract | p.1"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -747,8 +747,8 @@
           "[3]": "Precise Zero-Shot Dense Retrieval without Relevance Labels | 4 Experiments > 4.4 Multilingual Retrieval | p.6",
           "[4]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 5 Results and Analysis | p.7",
           "[5]": "Text Embeddings by Weakly-Supervised Contrastive Pre-training | B Implementation Details | p.15",
-          "[6]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6",
-          "[7]": "Lost in the Middle: How Language Models Use Long Contexts | 5 Is More Context Is Always Better? A Case Study With Open-Domain QA | p.9",
+          "[6]": "Lost in the Middle: How Language Models Use Long Contexts | 5 Is More Context Is Always Better? A Case Study With Open-Domain QA | p.9",
+          "[7]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6",
           "[8]": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models | 4 Experimental Setup | p.6"
         },
         "abstained": 0.0,
@@ -793,8 +793,8 @@
           "[3]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
           "[4]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
           "[5]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | Abstract | p.1",
-          "[6]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 3 Evaluation Strategies | p.3",
-          "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | C Editing Experiments > C.3 Results | p.22",
+          "[6]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | C Editing Experiments > C.3 Results | p.22",
+          "[7]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 3 Evaluation Strategies | p.3",
           "[8]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 4 The WikiEval Dataset | p.4"
         },
         "abstained": 0.0,
@@ -809,13 +809,13 @@
         "question": "What are Self-RAG's special reflection tokens for?",
         "type": "factoid",
         "gold": "They signal whether retrieval is needed and judge the output's relevance, support and completeness.",
-        "answer": "Reflection tokens signal the need for retrieval or confirm the output's relevance, support or completeness. [4] They are divided into retrieval tokens and critique tokens. [2]",
+        "answer": "Reflection tokens signal the need for retrieval or confirm the output's relevance, support or completeness. [4] They are divided into retrieval tokens and critique tokens. [5]",
         "sources": {
           "[1]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
-          "[2]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
-          "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
+          "[2]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
+          "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.2",
           "[4]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.3",
-          "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.2",
+          "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
           "[6]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | A SELF-RAG DETAILS > A.1 REFLECTION TOKENS. | p.17",
           "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.3 SELF-RAG INFERENCE | p.6",
           "[8]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE > 3.2.2 TRAINING THE GENERATOR MODEL | p.5"
@@ -855,18 +855,18 @@
         "question": "How do FLARE and IRCoT differ in what they use as the query for each new retrieval?",
         "type": "comparison",
         "gold": "FLARE uses a draft of the upcoming sentence; IRCoT uses the last generated chain-of-thought sentence.",
-        "answer": "FLARE uses the upcoming sentence it has just generated as the search query. [2] IRCoT uses the last chain-of-thought sentence it generated as the query, after a first search with the question itself. [9][12]",
+        "answer": "FLARE uses the upcoming sentence it has just generated as the search query. [2] IRCoT uses the last chain-of-thought sentence it generated as the query, after a first search with the question itself. [10][12]",
         "sources": {
           "[1]": "Active Retrieval Augmented Generation | A FLARE Implementation Details | p.14",
           "[2]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.4",
-          "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
-          "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.6",
-          "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
+          "[3]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2",
+          "[4]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
+          "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.6",
           "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
           "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | Limitations | p.9",
           "[8]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3",
-          "[9]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 3 Chain-of-Thought-Guided Retrieval and Open-Domain QA > 3.1 Interleaving Retrieval with Chain-of-Thought Reasoning | p.4",
-          "[10]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.6",
+          "[9]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.6",
+          "[10]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 3 Chain-of-Thought-Guided Retrieval and Open-Domain QA > 3.1 Interleaving Retrieval with Chain-of-Thought Reasoning | p.4",
           "[11]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 3 Chain-of-Thought-Guided Retrieval and Open-Domain QA > 3.1 Interleaving Retrieval with Chain-of-Thought Reasoning | p.3",
           "[12]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 1 Introduction | p.2"
         },
@@ -882,20 +882,20 @@
         "question": "What criticism of standard RAG do Self-RAG and CRAG share?",
         "type": "comparison",
         "gold": "Both say standard RAG uses retrieved passages indiscriminately, regardless of relevance.",
-        "answer": "Self-RAG criticizes common RAG approaches for retrieving passages indiscriminately, without ensuring that the sources fully support the output. [2] CRAG likewise warns that RAG relies heavily on the relevance of the retrieved documents, which is a problem when retrieval goes wrong. [10]",
+        "answer": "Self-RAG criticizes common RAG approaches for retrieving passages indiscriminately, without ensuring that the sources fully support the output. [2] CRAG likewise warns that RAG relies heavily on the relevance of the retrieved documents, which is a problem when retrieval goes wrong. [11]",
         "sources": {
           "[1]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.3 Results | p.7",
           "[2]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.3",
           "[3]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 1 INTRODUCTION | p.1",
-          "[4]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
-          "[5]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
-          "[6]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 4 EXPERIMENTS > 5.2 ANALYSIS | p.9",
-          "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
-          "[8]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.3 Results | p.8",
+          "[4]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 6 CONCLUSION | p.10",
+          "[5]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
+          "[6]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE | p.4",
+          "[7]": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | 4 EXPERIMENTS > 5.2 ANALYSIS | p.9",
+          "[8]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.6 Robustness to Retrieval Performance | p.9",
           "[9]": "Corrective Retrieval Augmented Generation | 6 Conclusion & Limitation | p.10",
-          "[10]": "Corrective Retrieval Augmented Generation | Abstract | p.1",
-          "[11]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2",
-          "[12]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.2 Baselines | p.6"
+          "[10]": "Corrective Retrieval Augmented Generation | 5 Experiments > 5.3 Results | p.8",
+          "[11]": "Corrective Retrieval Augmented Generation | Abstract | p.1",
+          "[12]": "Corrective Retrieval Augmented Generation | 1 Introduction | p.2"
         },
         "abstained": 0.0,
         "retries": 1.0,
@@ -909,20 +909,20 @@
         "question": "How do Adaptive-RAG and FLARE decide whether retrieval is needed?",
         "type": "comparison",
         "gold": "Adaptive-RAG classifies query complexity up front; FLARE retrieves during generation when the model is not confident in its next sentence.",
-        "answer": "Adaptive-RAG uses a trained classifier, a smaller language model, to predict the query's complexity; the simplest queries are answered without retrieval. [5] FLARE decides during generation: it retrieves if any token of the drafted next sentence has a probability below a threshold. [10]",
+        "answer": "Adaptive-RAG uses a trained classifier, a smaller language model, to predict the query's complexity; the simplest queries are answered without retrieval. [6] FLARE decides during generation: it retrieves if any token of the drafted next sentence has a probability below a threshold. [10]",
         "sources": {
           "[1]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.11",
           "[2]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | A Additional Experimental Setups > A.2 Models | p.14",
           "[3]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 6 Conclusion | p.9",
           "[4]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 2 Related Work | p.3",
-          "[5]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 3 Method > 3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation | p.5",
-          "[6]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.12",
+          "[5]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Adaptive Retrieval | p.12",
+          "[6]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 3 Method > 3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation | p.5",
           "[7]": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity | 5 Experimental Results and Analyses | p.7",
           "[8]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation | p.3",
           "[9]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2 Direct FLARE | p.5",
           "[10]": "Active Retrieval Augmented Generation | 3 FLARE: Forward-Looking Active REtrieval Augmented Generation > 3.2.1 Confidence-based Active Retrieval | p.4",
-          "[11]": "Active Retrieval Augmented Generation | 6 Experimental Results > 6.2 Ablation Study | p.8",
-          "[12]": "Active Retrieval Augmented Generation | 6 Experimental Results > 6.1 Comparison with Baselines | p.7"
+          "[11]": "Active Retrieval Augmented Generation | 6 Experimental Results > 6.1 Comparison with Baselines | p.7",
+          "[12]": "Active Retrieval Augmented Generation | 6 Experimental Results > 6.2 Ablation Study | p.8"
         },
         "abstained": 0.0,
         "retries": 1.0,
@@ -945,7 +945,7 @@
           "[5]": "Ragas: Automated Evaluation of Retrieval Augmented Generation | 5 Experiments | p.5",
           "[6]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.9",
           "[7]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 5 Conclusion and Future Work | p.10",
-          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | Abstract | p.1"
+          "[8]": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation | 1 Introduction | p.1"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -971,8 +971,8 @@
           "[8]": "C-Pack: Packed Resources For General Chinese Embeddings | 4.2 Detailed Analysis | p.7",
           "[9]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Modular RAG | p.4",
           "[10]": "Retrieval-Augmented Generation for Large Language Models: A Survey | C. Modular RAG | p.5",
-          "[11]": "Retrieval-Augmented Generation for Large Language Models: A Survey | B. Advanced RAG | p.3",
-          "[12]": "Retrieval-Augmented Generation for Large Language Models: A Survey | E. Production-Ready RAG | p.15",
+          "[11]": "Retrieval-Augmented Generation for Large Language Models: A Survey | E. Production-Ready RAG | p.15",
+          "[12]": "Retrieval-Augmented Generation for Large Language Models: A Survey | B. Advanced RAG | p.3",
           "[13]": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | 2 Methods > 2.2 Retriever: DPR | p.3",
           "[14]": "Dense Passage Retrieval for Open-Domain Question Answering | 3 Dense Passage Retriever (DPR) | p.2",
           "[15]": "Dense Passage Retrieval for Open-Domain Question Answering | 3 Dense Passage Retriever (DPR) > 3.1 Overview | p.2",
@@ -990,14 +990,14 @@
         "question": "Which paper introduced the dataset whose full wiki setting is much harder than its distractor setting, and how does IRCoT's retrieval compare with one-step retrieval on it?",
         "type": "multi_hop",
         "gold": "HotpotQA; IRCoT outperforms one-step retrieval (OneR) for all model sizes.",
-        "answer": "The dataset is HotpotQA, introduced in \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering\". [1] IRCoT's retrieval recall is higher than one-step retrieval (OneR), here shown in an out-of-distribution setting that includes HotpotQA. [5]",
+        "answer": "The dataset is HotpotQA, introduced in \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering\". [1] IRCoT's retrieval recall is higher than one-step retrieval (OneR), here shown in an out-of-distribution setting that includes HotpotQA. [6]",
         "sources": {
           "[1]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.7",
           "[2]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.7",
           "[3]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 5 Experiments > 5.2 Results | p.8",
           "[4]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.4",
-          "[5]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
-          "[6]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.3",
+          "[5]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | 3 Processing and Benchmark Settings | p.3",
+          "[6]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.7",
           "[7]": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions | 5 Results > IRCoT retrieval is better than one-step. Fig. 3 compares OneR with IRCoT retrievers made from | p.8",
           "[8]": "HOTPOTQA: A Dataset for Diverse, Explainable Multi-hop Question Answering | C Full Wiki Setting Details > C.2 Compare train-medium Split to Hard Ones | p.12"
         },
@@ -1017,7 +1017,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -1028,7 +1028,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -1039,7 +1039,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -1050,7 +1050,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       },
       {
@@ -1061,7 +1061,7 @@
         "sources": {},
         "abstained": 1.0,
         "retries": 0.0,
-        "llm_calls": 1.0,
+        "llm_calls": 2.0,
         "still_missing": []
       }
     ]
@@ -1175,8 +1175,8 @@
           "[3]": "List of accolades received by La La Land | List of accolades received by La La Land",
           "[4]": "Adriana Trigiani | Adriana Trigiani",
           "[5]": "I Love NY (2015 film) | I Love NY (2015 film)",
-          "[6]": "When Harry Met Sally... | When Harry Met Sally...",
-          "[7]": "Just Another Romantic Wrestling Comedy | Just Another Romantic Wrestling Comedy",
+          "[6]": "Just Another Romantic Wrestling Comedy | Just Another Romantic Wrestling Comedy",
+          "[7]": "When Harry Met Sally... | When Harry Met Sally...",
           "[8]": "Kingston Morning | Kingston Morning"
         },
         "abstained": 0.0,
@@ -1197,9 +1197,9 @@
           "[1]": "2014 S/S | 2014 S/S",
           "[2]": "Winner (band) | Winner (band)",
           "[3]": "Madtown | Madtown",
-          "[4]": "BTS discography | BTS discography",
-          "[5]": "List of awards and nominations received by Shinee | List of awards and nominations received by Shinee",
-          "[6]": "History (band) | History (band)",
+          "[4]": "History (band) | History (band)",
+          "[5]": "BTS discography | BTS discography",
+          "[6]": "List of awards and nominations received by Shinee | List of awards and nominations received by Shinee",
           "[7]": "SF9 (band) | SF9 (band)",
           "[8]": "Seventeen discography | Seventeen discography"
         },
@@ -1222,9 +1222,9 @@
           "[2]": "Management consulting | Management consulting",
           "[3]": "ELDee | ELDee",
           "[4]": "Criss Angel | Criss Angel",
-          "[5]": "Mick (DJ) | Mick (DJ)",
-          "[6]": "Amaruk Kayshapanta | Amaruk Kayshapanta",
-          "[7]": "James P. Comer | James P. Comer",
+          "[5]": "Amaruk Kayshapanta | Amaruk Kayshapanta",
+          "[6]": "Mick (DJ) | Mick (DJ)",
+          "[7]": "Indriati Iskak | Indriati Iskak",
           "[8]": "Method Man | Method Man"
         },
         "abstained": 0.0,
@@ -1246,8 +1246,8 @@
           "[2]": "Dwyer Arena | Dwyer Arena",
           "[3]": "Lewiston Maineiacs | Lewiston Maineiacs",
           "[4]": "2006–07 QMJHL season | 2006–07 QMJHL season",
-          "[5]": "2011–12 QMJHL season | 2011–12 QMJHL season",
-          "[6]": "2007 Memorial Cup | 2007 Memorial Cup",
+          "[5]": "2007 Memorial Cup | 2007 Memorial Cup",
+          "[6]": "2011–12 QMJHL season | 2011–12 QMJHL season",
           "[7]": "Billings Bulls | Billings Bulls",
           "[8]": "2015–16 Vermont Catamounts men's basketball team | 2015–16 Vermont Catamounts men's basketball team"
         },
@@ -1319,8 +1319,8 @@
           "[3]": "University of Missouri–Kansas City | University of Missouri–Kansas City",
           "[4]": "University of the Incarnate Word | University of the Incarnate Word",
           "[5]": "Kansas City metropolitan area | Kansas City metropolitan area",
-          "[6]": "1956 NAIA Division I Men's Basketball Tournament | 1956 NAIA Division I Men's Basketball Tournament",
-          "[7]": "Kansas City jazz | Kansas City jazz",
+          "[6]": "Kansas City jazz | Kansas City jazz",
+          "[7]": "1956 NAIA Division I Men's Basketball Tournament | 1956 NAIA Division I Men's Basketball Tournament",
           "[8]": "Western University of Health Sciences | Western University of Health Sciences"
         },
         "abstained": 0.0,
@@ -1345,7 +1345,7 @@
           "[5]": "Time to Kill (1989 film) | Time to Kill (1989 film)",
           "[6]": "Season of the Witch (2011 film) | Season of the Witch (2011 film)",
           "[7]": "City of Angels (film) | City of Angels (film)",
-          "[8]": "It Could Happen to You (1994 film) | It Could Happen to You (1994 film)"
+          "[8]": "Drive Angry | Drive Angry"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -1384,16 +1384,16 @@
         "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
         "type": "comparison",
         "gold": "no",
-        "answer": "Random House Tower is the headquarters of a book publisher and a luxury apartment complex. [2]",
+        "answer": "Random House Tower is the headquarters of a book publisher and a luxury apartment complex. [1]",
         "sources": {
-          "[1]": "888 7th Avenue | 888 7th Avenue",
-          "[2]": "Random House Tower | Random House Tower",
+          "[1]": "Random House Tower | Random House Tower",
+          "[2]": "888 7th Avenue | 888 7th Avenue",
           "[3]": "Pershing Square Capital Management | Pershing Square Capital Management",
           "[4]": "Villard (imprint) | Villard (imprint)",
           "[5]": "Carl B. Stokes United States Courthouse | Carl B. Stokes United States Courthouse",
           "[6]": "Central Avenue (Los Angeles) | Central Avenue (Los Angeles)",
-          "[7]": "Kohlberg Kravis Roberts | Kohlberg Kravis Roberts",
-          "[8]": "Auchterhouse Castle | Auchterhouse Castle"
+          "[7]": "Auchterhouse Castle | Auchterhouse Castle",
+          "[8]": "Kohlberg Kravis Roberts | Kohlberg Kravis Roberts"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -1468,7 +1468,7 @@
           "[5]": "America East Conference | America East Conference",
           "[6]": "2015–16 Vermont Catamounts men's basketball team | 2015–16 Vermont Catamounts men's basketball team",
           "[7]": "Vermont Catamounts men's ice hockey | Vermont Catamounts men's ice hockey",
-          "[8]": "2012–13 Vermont Catamounts men's basketball team | 2012–13 Vermont Catamounts men's basketball team"
+          "[8]": "2011–12 Vermont Catamounts men's basketball team | 2011–12 Vermont Catamounts men's basketball team"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -1492,7 +1492,7 @@
           "[5]": "Teatro Giuseppe Verdi | Teatro Giuseppe Verdi",
           "[6]": "Verdi, the King of Melody | Verdi, the King of Melody",
           "[7]": "Armand Castelmary | Armand Castelmary",
-          "[8]": "Jacopo Puccini | Jacopo Puccini"
+          "[8]": "Bernhard Bötel | Bernhard Bötel"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -1535,9 +1535,9 @@
         "sources": {
           "[1]": "Robert Erskine Childers | Robert Erskine Childers",
           "[2]": "Robert Caesar Childers | Robert Caesar Childers",
-          "[3]": "Molly Childers | Molly Childers",
-          "[4]": "Henry Roth | Henry Roth",
-          "[5]": "Erskine Barton Childers | Erskine Barton Childers",
+          "[3]": "Erskine Barton Childers | Erskine Barton Childers",
+          "[4]": "Molly Childers | Molly Childers",
+          "[5]": "Henry Roth | Henry Roth",
           "[6]": "Robert Barton | Robert Barton",
           "[7]": "Gretchen Osgood Warren | Gretchen Osgood Warren",
           "[8]": "Asgard (yacht) | Asgard (yacht)"
@@ -1563,8 +1563,8 @@
           "[4]": "Force India VJM04 | Force India VJM04",
           "[5]": "2014 Bahrain Grand Prix | 2014 Bahrain Grand Prix",
           "[6]": "Michael James Lewis | Michael James Lewis",
-          "[7]": "Mike Shank | Mike Shank",
-          "[8]": "Jorge Lozano | Jorge Lozano"
+          "[7]": "Jorge Lozano | Jorge Lozano",
+          "[8]": "Tony Ave | Tony Ave"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -1583,9 +1583,9 @@
         "sources": {
           "[1]": "A Rather Blustery Day | A Rather Blustery Day",
           "[2]": "Jim Cummings | Jim Cummings",
-          "[3]": "The Rain Rain Rain Came Down Down Down | The Rain Rain Rain Came Down Down Down",
-          "[4]": "Heffalumps and Woozles | Heffalumps and Woozles",
-          "[5]": "Kate Higgins | Kate Higgins",
+          "[3]": "Heffalumps and Woozles | Heffalumps and Woozles",
+          "[4]": "Kate Higgins | Kate Higgins",
+          "[5]": "The Rain Rain Rain Came Down Down Down | The Rain Rain Rain Came Down Down Down",
           "[6]": "Winnie the Pooh and the Blustery Day | Winnie the Pooh and the Blustery Day",
           "[7]": "Hip Hip Pooh-Ray! | Hip Hip Pooh-Ray!",
           "[8]": "Brian Doyle-Murray | Brian Doyle-Murray"
@@ -1638,7 +1638,7 @@
           "[5]": "About a Boy (soundtrack) | About a Boy (soundtrack)",
           "[6]": "Something to Talk About (Badly Drawn Boy song) | Something to Talk About (Badly Drawn Boy song)",
           "[7]": "Silent Sigh | Silent Sigh",
-          "[8]": "Under an Hour | Under an Hour"
+          "[8]": "About a Boy (film) | About a Boy (film)"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -1708,13 +1708,13 @@
         "answer": "Virginia Commonwealth University was founded in 1838, as the medical department of Hampden–Sydney College. [7] The merger that created the university under its present name came in 1968. [7]",
         "sources": {
           "[1]": "2012–13 VCU Rams men's basketball team | 2012–13 VCU Rams men's basketball team",
-          "[2]": "2014–15 VCU Rams men's basketball team | 2014–15 VCU Rams men's basketball team",
-          "[3]": "2011–12 VCU Rams men's basketball team | 2011–12 VCU Rams men's basketball team",
-          "[4]": "1995–96 VCU Rams men's basketball team | 1995–96 VCU Rams men's basketball team",
+          "[2]": "2011–12 VCU Rams men's basketball team | 2011–12 VCU Rams men's basketball team",
+          "[3]": "2014–15 VCU Rams men's basketball team | 2014–15 VCU Rams men's basketball team",
+          "[4]": "2004–05 VCU Rams men's basketball team | 2004–05 VCU Rams men's basketball team",
           "[5]": "2013–14 VCU Rams men's basketball team | 2013–14 VCU Rams men's basketball team",
-          "[6]": "2004–05 VCU Rams men's basketball team | 2004–05 VCU Rams men's basketball team",
+          "[6]": "1995–96 VCU Rams men's basketball team | 1995–96 VCU Rams men's basketball team",
           "[7]": "Virginia Commonwealth University | Virginia Commonwealth University",
-          "[8]": "2015–16 VCU Rams men's basketball team | 2015–16 VCU Rams men's basketball team"
+          "[8]": "2009–10 VCU Rams men's basketball team | 2009–10 VCU Rams men's basketball team"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -1906,8 +1906,8 @@
           "[3]": "List of accolades received by La La Land | List of accolades received by La La Land",
           "[4]": "Adriana Trigiani | Adriana Trigiani",
           "[5]": "I Love NY (2015 film) | I Love NY (2015 film)",
-          "[6]": "When Harry Met Sally... | When Harry Met Sally...",
-          "[7]": "Just Another Romantic Wrestling Comedy | Just Another Romantic Wrestling Comedy",
+          "[6]": "Just Another Romantic Wrestling Comedy | Just Another Romantic Wrestling Comedy",
+          "[7]": "When Harry Met Sally... | When Harry Met Sally...",
           "[8]": "Kingston Morning | Kingston Morning"
         },
         "abstained": 0.0,
@@ -1928,9 +1928,9 @@
           "[1]": "2014 S/S | 2014 S/S",
           "[2]": "Winner (band) | Winner (band)",
           "[3]": "Madtown | Madtown",
-          "[4]": "BTS discography | BTS discography",
-          "[5]": "List of awards and nominations received by Shinee | List of awards and nominations received by Shinee",
-          "[6]": "History (band) | History (band)",
+          "[4]": "History (band) | History (band)",
+          "[5]": "BTS discography | BTS discography",
+          "[6]": "List of awards and nominations received by Shinee | List of awards and nominations received by Shinee",
           "[7]": "SF9 (band) | SF9 (band)",
           "[8]": "Seventeen discography | Seventeen discography"
         },
@@ -1953,9 +1953,9 @@
           "[2]": "Management consulting | Management consulting",
           "[3]": "ELDee | ELDee",
           "[4]": "Criss Angel | Criss Angel",
-          "[5]": "Mick (DJ) | Mick (DJ)",
-          "[6]": "Amaruk Kayshapanta | Amaruk Kayshapanta",
-          "[7]": "James P. Comer | James P. Comer",
+          "[5]": "Amaruk Kayshapanta | Amaruk Kayshapanta",
+          "[6]": "Mick (DJ) | Mick (DJ)",
+          "[7]": "Indriati Iskak | Indriati Iskak",
           "[8]": "Method Man | Method Man"
         },
         "abstained": 0.0,
@@ -1977,8 +1977,8 @@
           "[2]": "Dwyer Arena | Dwyer Arena",
           "[3]": "Lewiston Maineiacs | Lewiston Maineiacs",
           "[4]": "2006–07 QMJHL season | 2006–07 QMJHL season",
-          "[5]": "2011–12 QMJHL season | 2011–12 QMJHL season",
-          "[6]": "2007 Memorial Cup | 2007 Memorial Cup",
+          "[5]": "2007 Memorial Cup | 2007 Memorial Cup",
+          "[6]": "2011–12 QMJHL season | 2011–12 QMJHL season",
           "[7]": "Billings Bulls | Billings Bulls",
           "[8]": "2015–16 Vermont Catamounts men's basketball team | 2015–16 Vermont Catamounts men's basketball team"
         },
@@ -2050,8 +2050,8 @@
           "[3]": "University of Missouri–Kansas City | University of Missouri–Kansas City",
           "[4]": "University of the Incarnate Word | University of the Incarnate Word",
           "[5]": "Kansas City metropolitan area | Kansas City metropolitan area",
-          "[6]": "1956 NAIA Division I Men's Basketball Tournament | 1956 NAIA Division I Men's Basketball Tournament",
-          "[7]": "Kansas City jazz | Kansas City jazz",
+          "[6]": "Kansas City jazz | Kansas City jazz",
+          "[7]": "1956 NAIA Division I Men's Basketball Tournament | 1956 NAIA Division I Men's Basketball Tournament",
           "[8]": "Western University of Health Sciences | Western University of Health Sciences"
         },
         "abstained": 0.0,
@@ -2076,7 +2076,7 @@
           "[5]": "Time to Kill (1989 film) | Time to Kill (1989 film)",
           "[6]": "Season of the Witch (2011 film) | Season of the Witch (2011 film)",
           "[7]": "City of Angels (film) | City of Angels (film)",
-          "[8]": "It Could Happen to You (1994 film) | It Could Happen to You (1994 film)"
+          "[8]": "Drive Angry | Drive Angry"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -2117,14 +2117,14 @@
         "gold": "no",
         "answer": "No: 888 7th Avenue houses the headquarters of a real estate company, Vornado Realty Trust, while Random House Tower houses a book publisher's headquarters and luxury apartments. [1][2]",
         "sources": {
-          "[1]": "888 7th Avenue | 888 7th Avenue",
-          "[2]": "Random House Tower | Random House Tower",
+          "[1]": "Random House Tower | Random House Tower",
+          "[2]": "888 7th Avenue | 888 7th Avenue",
           "[3]": "Pershing Square Capital Management | Pershing Square Capital Management",
           "[4]": "Villard (imprint) | Villard (imprint)",
           "[5]": "Carl B. Stokes United States Courthouse | Carl B. Stokes United States Courthouse",
           "[6]": "Central Avenue (Los Angeles) | Central Avenue (Los Angeles)",
-          "[7]": "Kohlberg Kravis Roberts | Kohlberg Kravis Roberts",
-          "[8]": "Auchterhouse Castle | Auchterhouse Castle",
+          "[7]": "Auchterhouse Castle | Auchterhouse Castle",
+          "[8]": "Kohlberg Kravis Roberts | Kohlberg Kravis Roberts",
           "[9]": "Avenue Capital Group | Avenue Capital Group",
           "[10]": "Hounsfield Heights/Briar Hill, Calgary | Hounsfield Heights/Briar Hill, Calgary",
           "[11]": "South Phoenix | South Phoenix",
@@ -2180,10 +2180,10 @@
           "[9]": "Office of Population Affairs | Office of Population Affairs",
           "[10]": "Oakland, California | Oakland, California",
           "[11]": "California State Senate | California State Senate",
-          "[12]": "West Memphis, Arkansas | West Memphis, Arkansas",
+          "[12]": "Dover, New Hampshire | Dover, New Hampshire",
           "[13]": "Urbanisation in India | Urbanisation in India",
           "[14]": "McLean, Virginia | McLean, Virginia",
-          "[15]": "Dover, New Hampshire | Dover, New Hampshire",
+          "[15]": "West Memphis, Arkansas | West Memphis, Arkansas",
           "[16]": "Carroll County, New Hampshire | Carroll County, New Hampshire"
         },
         "abstained": 1.0,
@@ -2209,7 +2209,7 @@
           "[5]": "America East Conference | America East Conference",
           "[6]": "2015–16 Vermont Catamounts men's basketball team | 2015–16 Vermont Catamounts men's basketball team",
           "[7]": "Vermont Catamounts men's ice hockey | Vermont Catamounts men's ice hockey",
-          "[8]": "2012–13 Vermont Catamounts men's basketball team | 2012–13 Vermont Catamounts men's basketball team"
+          "[8]": "2011–12 Vermont Catamounts men's basketball team | 2011–12 Vermont Catamounts men's basketball team"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -2233,7 +2233,7 @@
           "[5]": "Teatro Giuseppe Verdi | Teatro Giuseppe Verdi",
           "[6]": "Verdi, the King of Melody | Verdi, the King of Melody",
           "[7]": "Armand Castelmary | Armand Castelmary",
-          "[8]": "Jacopo Puccini | Jacopo Puccini"
+          "[8]": "Bernhard Bötel | Bernhard Bötel"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -2276,9 +2276,9 @@
         "sources": {
           "[1]": "Robert Erskine Childers | Robert Erskine Childers",
           "[2]": "Robert Caesar Childers | Robert Caesar Childers",
-          "[3]": "Molly Childers | Molly Childers",
-          "[4]": "Henry Roth | Henry Roth",
-          "[5]": "Erskine Barton Childers | Erskine Barton Childers",
+          "[3]": "Erskine Barton Childers | Erskine Barton Childers",
+          "[4]": "Molly Childers | Molly Childers",
+          "[5]": "Henry Roth | Henry Roth",
           "[6]": "Robert Barton | Robert Barton",
           "[7]": "Gretchen Osgood Warren | Gretchen Osgood Warren",
           "[8]": "Asgard (yacht) | Asgard (yacht)"
@@ -2304,8 +2304,8 @@
           "[4]": "Force India VJM04 | Force India VJM04",
           "[5]": "2014 Bahrain Grand Prix | 2014 Bahrain Grand Prix",
           "[6]": "Michael James Lewis | Michael James Lewis",
-          "[7]": "Mike Shank | Mike Shank",
-          "[8]": "Jorge Lozano | Jorge Lozano"
+          "[7]": "Jorge Lozano | Jorge Lozano",
+          "[8]": "Tony Ave | Tony Ave"
         },
         "abstained": 0.0,
         "retries": 0.0,
@@ -2324,9 +2324,9 @@
         "sources": {
           "[1]": "A Rather Blustery Day | A Rather Blustery Day",
           "[2]": "Jim Cummings | Jim Cummings",
-          "[3]": "The Rain Rain Rain Came Down Down Down | The Rain Rain Rain Came Down Down Down",
-          "[4]": "Heffalumps and Woozles | Heffalumps and Woozles",
-          "[5]": "Kate Higgins | Kate Higgins",
+          "[3]": "Heffalumps and Woozles | Heffalumps and Woozles",
+          "[4]": "Kate Higgins | Kate Higgins",
+          "[5]": "The Rain Rain Rain Came Down Down Down | The Rain Rain Rain Came Down Down Down",
           "[6]": "Winnie the Pooh and the Blustery Day | Winnie the Pooh and the Blustery Day",
           "[7]": "Hip Hip Pooh-Ray! | Hip Hip Pooh-Ray!",
           "[8]": "Brian Doyle-Murray | Brian Doyle-Murray",
@@ -2387,9 +2387,9 @@
           "[5]": "About a Boy (soundtrack) | About a Boy (soundtrack)",
           "[6]": "Something to Talk About (Badly Drawn Boy song) | Something to Talk About (Badly Drawn Boy song)",
           "[7]": "Silent Sigh | Silent Sigh",
-          "[8]": "Under an Hour | Under an Hour",
-          "[9]": "About a Boy (film) | About a Boy (film)",
-          "[10]": "Tom Rothrock | Tom Rothrock",
+          "[8]": "About a Boy (film) | About a Boy (film)",
+          "[9]": "Tom Rothrock | Tom Rothrock",
+          "[10]": "Under an Hour | Under an Hour",
           "[11]": "Sean Yseult | Sean Yseult",
           "[12]": "Cho Kyuhyun | Cho Kyuhyun"
         },
@@ -2461,13 +2461,13 @@
         "answer": "Virginia Commonwealth University was founded in 1838, as the medical department of Hampden–Sydney College. [7] The merger that created the university under its present name came in 1968. [7]",
         "sources": {
           "[1]": "2012–13 VCU Rams men's basketball team | 2012–13 VCU Rams men's basketball team",
-          "[2]": "2014–15 VCU Rams men's basketball team | 2014–15 VCU Rams men's basketball team",
-          "[3]": "2011–12 VCU Rams men's basketball team | 2011–12 VCU Rams men's basketball team",
-          "[4]": "1995–96 VCU Rams men's basketball team | 1995–96 VCU Rams men's basketball team",
+          "[2]": "2011–12 VCU Rams men's basketball team | 2011–12 VCU Rams men's basketball team",
+          "[3]": "2014–15 VCU Rams men's basketball team | 2014–15 VCU Rams men's basketball team",
+          "[4]": "2004–05 VCU Rams men's basketball team | 2004–05 VCU Rams men's basketball team",
           "[5]": "2013–14 VCU Rams men's basketball team | 2013–14 VCU Rams men's basketball team",
-          "[6]": "2004–05 VCU Rams men's basketball team | 2004–05 VCU Rams men's basketball team",
+          "[6]": "1995–96 VCU Rams men's basketball team | 1995–96 VCU Rams men's basketball team",
           "[7]": "Virginia Commonwealth University | Virginia Commonwealth University",
-          "[8]": "2015–16 VCU Rams men's basketball team | 2015–16 VCU Rams men's basketball team"
+          "[8]": "2009–10 VCU Rams men's basketball team | 2009–10 VCU Rams men's basketball team"
         },
         "abstained": 0.0,
         "retries": 0.0,

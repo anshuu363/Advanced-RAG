@@ -21,7 +21,7 @@ from advrag.core.models import Answer, Query, QueryIntent, ScoredChunk
 from advrag.generation.generator import AnswerGenerator, abstain
 from advrag.generation.verifier import ClaimVerifier
 from advrag.observability.tracing import Tracer
-from advrag.query.analyzer import HydeGenerator, QueryAnalyzer
+from advrag.query.analyzer import HydeGenerator, QueryAnalysis, QueryAnalyzer
 from advrag.retrieval.retrievers import MultiQueryRetriever
 
 DECOMPOSE = {QueryIntent.COMPARISON, QueryIntent.MULTI_HOP}
@@ -62,16 +62,17 @@ class RagPipeline:
         hits: list[ScoredChunk] = []
         retries = 0
         with tracer.span("answer_question", question=question) as root:
-            with tracer.span("analyze") as span:
-                analysis = await self.analyzer.analyze(question)
-                query.intent = analysis.intent
-                span.set(intent=analysis.intent.value, queries=analysis.queries)
+            # Run together to save one LLM round trip. An out-of-scope question wastes the passage,
+            # which costs far less than making every other question wait.
+            analysis, passage = await asyncio.gather(
+                self._analyze(question, tracer), self._hyde(question, tracer)
+            )
+            query.intent = analysis.intent
 
             if analysis.intent is QueryIntent.OUT_OF_SCOPE:
                 answer = abstain(query)
             else:
-                with tracer.span("hyde"):
-                    queries = [question, await self.hyde.passage(question)]
+                queries = [question, passage]
                 if self.decompose and analysis.intent in DECOMPOSE:
                     queries += analysis.queries
                 hits = await self._search(queries, self.top_k, tracer)
@@ -93,6 +94,16 @@ class RagPipeline:
             answer.trace_id = tracer.trace_id
             root.set(abstained=answer.abstained, claims=len(answer.claims), retries=retries)
         return PipelineResult(answer=answer, hits=hits, tracer=tracer, retries=retries)
+
+    async def _analyze(self, question: str, tracer: Tracer) -> QueryAnalysis:
+        with tracer.span("analyze") as span:
+            analysis = await self.analyzer.analyze(question)
+            span.set(intent=analysis.intent.value, queries=analysis.queries)
+        return analysis
+
+    async def _hyde(self, question: str, tracer: Tracer) -> str:
+        with tracer.span("hyde"):
+            return await self.hyde.passage(question)
 
     async def _search(self, queries: list[str], k: int, tracer: Tracer) -> list[ScoredChunk]:
         with tracer.span("retrieve", queries=queries) as span:

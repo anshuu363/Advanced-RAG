@@ -1,3 +1,4 @@
+import asyncio
 import json
 from pathlib import Path
 
@@ -8,7 +9,7 @@ from advrag.evaluation.datasets import EvalQuestion, Evidence
 from advrag.evaluation.metrics import contains_answer, score_answer
 from advrag.generation.generator import ABSTAIN_TEXT, ANSWER_SCHEMA, AnswerGenerator
 from advrag.llm.fake import FakeLLM, replay
-from advrag.llm.types import LLMRequest
+from advrag.llm.types import LLMRequest, LLMResponse
 from advrag.pipeline import RagPipeline
 
 TEXTS = [
@@ -154,7 +155,28 @@ async def test_pipeline_declines_out_of_scope_without_searching() -> None:
     assert result.answer.abstained
     assert result.hits == []
     assert retriever.queries == []
-    assert [c.tag for c in llm.calls] == ["query_analysis"]
+    assert [c.tag for c in llm.calls] == ["query_analysis", "hyde"]
+
+
+async def test_analysis_and_hyde_run_at_the_same_time() -> None:
+    running, most = 0, 0
+
+    class SlowLLM(FakeLLM):
+        async def complete(self, request: LLMRequest) -> LLMResponse:
+            nonlocal running, most
+            running += 1
+            most = max(most, running)
+            await asyncio.sleep(0.01)
+            running -= 1
+            return await super().complete(request)
+
+    responses = {
+        "query_analysis": '{"intent": "out_of_scope", "queries": []}',
+        "hyde": "passage",
+    }
+    llm = SlowLLM(lambda request: responses[request.tag])
+    await RagPipeline(RecordingRetriever(), llm).answer("Q?")
+    assert most == 2
 
 
 # --- evaluation ---------------------------------------------------------------------------------

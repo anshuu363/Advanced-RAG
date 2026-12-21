@@ -140,10 +140,16 @@ def test_hybrid_fetches_candidates_from_each_retriever(chunks: list[Chunk]) -> N
 
 def test_reranked_retriever_reorders_the_candidates(chunks: list[Chunk]) -> None:
     base = ListRetriever(chunks)
-    hits = RerankedRetriever(base, ReverseReranker(), candidates=4).retrieve("q", k=2)
+    hits = RerankedRetriever(base, ReverseReranker(), depth=4).retrieve("q", k=2)
     assert base.calls == [4]
     assert [h.chunk.id for h in hits] == [chunks[3].id, chunks[2].id]
     assert hits[0].source is RetrievalSource.RERANKED
+
+
+def test_results_below_the_rerank_depth_follow_in_their_old_order(chunks: list[Chunk]) -> None:
+    hits = RerankedRetriever(ListRetriever(chunks), ReverseReranker(), depth=2).retrieve("q", k=4)
+    assert [h.chunk.id for h in hits] == [chunks[i].id for i in (1, 0, 2, 3)]
+    assert [h.rank for h in hits] == [1, 2, 3, 4]
 
 
 # --- Qdrant (in-memory) -----------------------------------------------------------------------

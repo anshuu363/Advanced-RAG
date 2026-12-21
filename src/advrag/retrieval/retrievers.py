@@ -193,11 +193,15 @@ class MultiQueryRetriever:
 
 
 class RerankedRetriever:
-    def __init__(self, base: Retriever, reranker: Reranker, candidates: int = 30) -> None:
+    """Re-orders the first ``depth`` results of ``base``. Results below that keep their order and
+    follow the reranked ones, so asking for more than ``depth`` still works."""
+
+    def __init__(self, base: Retriever, reranker: Reranker, depth: int = 30) -> None:
         self.base = base
         self.reranker = reranker
-        self.candidates = candidates
+        self.depth = depth
 
     def retrieve(self, query: str, k: int, filters: Filters | None = None) -> list[ScoredChunk]:
-        candidates = self.base.retrieve(query, max(k, self.candidates), filters)
-        return self.reranker.rerank(query, candidates, k)
+        candidates = self.base.retrieve(query, max(k, self.depth), filters)
+        reranked = self.reranker.rerank(query, candidates[: self.depth], self.depth)
+        return (reranked + candidates[self.depth :])[:k]  # tail ranks are already right

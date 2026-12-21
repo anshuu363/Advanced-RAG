@@ -48,8 +48,8 @@ def build_retriever(
         else HybridRetriever(first_stage, candidates=cfg.candidates, rrf_k=cfg.rrf_k)
     )
     if cfg.reranker_model:
-        reranker = CrossEncoderReranker(cfg.reranker_model)
-        retriever = RerankedRetriever(retriever, reranker, candidates=cfg.candidates)
+        reranker = CrossEncoderReranker(cfg.reranker_model, cfg.reranker_file)
+        retriever = RerankedRetriever(retriever, reranker, depth=cfg.rerank_depth)
     if expand is not None:
         retriever = MultiQueryRetriever(retriever, expand, cfg.candidates, cfg.rrf_k)
     return retriever

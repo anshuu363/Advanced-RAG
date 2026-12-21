@@ -1,6 +1,6 @@
 """Local neural models: a bi-encoder for dense retrieval and a cross-encoder for reranking.
 
-Both run through fastembed, which executes quantised ONNX exports on the CPU with no PyTorch
+Both run through fastembed, which executes ONNX exports on the CPU with no PyTorch
 dependency: a ~70 MB download per model, low memory, and fast enough on a laptop. Models are
 downloaded on first use and loaded lazily, so importing this module is cheap.
 """
@@ -12,6 +12,7 @@ from functools import cached_property
 
 import numpy as np
 from fastembed import TextEmbedding
+from fastembed.common.model_description import ModelSource
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 
 from advrag.core.interfaces import Matrix, Vector
@@ -61,13 +62,26 @@ class CrossEncoderReranker:
     candidates from the cheap first-stage retrievers.
     """
 
-    def __init__(self, model_name: str = "Xenova/ms-marco-MiniLM-L-6-v2", batch_size: int = 32):
+    def __init__(
+        self,
+        model_name: str = "Xenova/ms-marco-MiniLM-L-6-v2",
+        model_file: str = "onnx/model.onnx",
+        batch_size: int = 32,
+    ) -> None:
         self.model_name = model_name
+        self.model_file = model_file
         self.batch_size = batch_size
 
     @cached_property
     def _model(self) -> TextCrossEncoder:
-        return TextCrossEncoder(self.model_name)
+        if self.model_file == "onnx/model.onnx":  # the export fastembed uses by default
+            return TextCrossEncoder(self.model_name)
+        name = f"{self.model_name}:{self.model_file}"
+        if name not in {m["model"] for m in TextCrossEncoder.list_supported_models()}:
+            TextCrossEncoder.add_custom_model(
+                name, sources=ModelSource(hf=self.model_name), model_file=self.model_file
+            )
+        return TextCrossEncoder(name)
 
     def rerank(
         self, query: str, candidates: Sequence[ScoredChunk], top_k: int
