@@ -49,6 +49,8 @@ In Phase 4, recall kept rising between the top 5 and the top 10 results, while m
 
 ## 4. Results
 
+**Note added in Phase 6.** These numbers were measured with the Phase 4 sub-queries that were later found to leak answers, and with decomposition on. Phase 6 measures the pipeline again without either; use its table for comparisons.
+
 There were no paid calls. Claude Code wrote the 50 answers offline from the exact prompts the pipeline produced. Each recording is keyed by a hash of its full prompt, so if retrieval changes, the run fails instead of scoring an answer against sources it never saw. The five out-of-scope questions need no answer prompt.
 
 | Questions | n | Declined | All evidence retrieved | Citation recall | Citation precision | Contains gold answer |

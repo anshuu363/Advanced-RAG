@@ -23,7 +23,7 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 | 3 | Evaluation harness (HotpotQA subset + arXiv corpus, retrieval metrics) | ✅ |
 | 4 | Query understanding (routing, rewriting, decomposition, HyDE) | ✅ |
 | 5 | Grounded generation with citations | ✅ |
-| 6 | Adaptive retrieval and self-correction (evidence grading, claim verification) | ⏳ |
+| 6 | Adaptive retrieval and self-correction (follow-up searches, claim verification) | ✅ |
 | 7 | Efficiency (caching, async, latency/cost tracking) | ⏳ |
 | 8 | End-to-end evaluation and ablations | ⏳ |
 | 9 | API and UI | ⏳ |
@@ -58,9 +58,11 @@ src/advrag/
   retrieval/__init__.py   build_retriever: composes retrievers from config
   evaluation/datasets.py  labelled questions, evidence-quote relevance, HotpotQA loader
   evaluation/metrics.py   retrieval metrics, evaluation loop, citation and answer scoring
+  evaluation/search_cache.py  on-disk search cache that makes repeated evaluations fast
   query/analyzer.py       LLM query analysis (intent + rewritten/sub-queries) and HyDE
   generation/generator.py  cited answers; every quote is checked against its source
-  pipeline.py             question -> analysis -> retrieval -> cited answer (traced)
+  generation/verifier.py  drops claims that their cited passages don't support
+  pipeline.py             analysis -> retrieval -> cited answer -> verify, retry if incomplete
   llm/types.py            provider-neutral LLM request/response types
   llm/budgeted.py         budget-enforcing LLM wrapper
   llm/fake.py             deterministic LLM for tests; replay() serves recorded responses
@@ -94,6 +96,8 @@ uv run python scripts/evaluate_generation.py     # cited answers -> results/gene
 
 No paid LLM calls yet: LLM stages are evaluated with responses recorded offline in
 `data/eval/recorded_llm_responses.jsonl`. The Anthropic client is plugged in at the end.
+
+After changing retrieval code, delete `data/processed/searches_*.jsonl` (cached searches).
 
 `evaluate_retrieval.py` expects three Qdrant collections. Build the extra two with
 `ADVRAG_RETRIEVAL__CHUNKS_FILE=data/processed/chunks_fixed.jsonl ADVRAG_RETRIEVAL__COLLECTION=chunks_fixed`

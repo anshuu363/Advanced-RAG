@@ -36,13 +36,14 @@ def hits() -> list[ScoredChunk]:
     ]
 
 
-def draft(*claims: tuple[str, list[tuple[int, str]]]) -> str:
+def draft(*claims: tuple[str, list[tuple[int, str]]], missing: list[str] | None = None) -> str:
     return json.dumps(
         {
+            "missing": missing or [],
             "claims": [
                 {"text": text, "citations": [{"source": s, "quote": q} for s, q in cites]}
                 for text, cites in claims
-            ]
+            ],
         }
     )
 
@@ -110,30 +111,41 @@ class RecordingRetriever:
         return hits()[:k]
 
 
+def verdicts(*values: str) -> str:
+    return json.dumps(
+        {"verdicts": [{"claim": i, "verdict": v} for i, v in enumerate(values, start=1)]}
+    )
+
+
 def scripted(intent: str, queries: list[str]) -> FakeLLM:
     responses = {
         "query_analysis": json.dumps({"intent": intent, "queries": queries}),
         "hyde": "hypothetical passage",
         "answer": draft(GOOD),
+        "verify": verdicts("supported"),
     }
     return FakeLLM(lambda request: responses[request.tag])
 
 
 @pytest.mark.parametrize(
-    ("intent", "expected"),
+    ("intent", "decompose", "expected"),
     [
-        ("factoid", ["Q?", "hypothetical passage"]),
-        ("comparison", ["Q?", "hypothetical passage", "sub 1", "sub 2"]),
+        ("factoid", True, ["Q?", "hypothetical passage"]),
+        ("comparison", False, ["Q?", "hypothetical passage"]),
+        ("comparison", True, ["Q?", "hypothetical passage", "sub 1", "sub 2"]),
     ],
 )
-async def test_pipeline_decomposes_only_when_needed(intent: str, expected: list[str]) -> None:
+async def test_pipeline_decomposes_only_when_asked_and_needed(
+    intent: str, decompose: bool, expected: list[str]
+) -> None:
     retriever = RecordingRetriever()
-    result = await RagPipeline(retriever, scripted(intent, ["sub 1", "sub 2"])).answer("Q?")
+    llm = scripted(intent, ["sub 1", "sub 2"])
+    result = await RagPipeline(retriever, llm, decompose=decompose).answer("Q?")
     assert retriever.queries == expected
     assert result.answer.text.endswith("[1]")
     assert result.answer.trace_id == result.tracer.trace_id
     names = [s["name"] for s in result.tracer.export()]
-    assert names == ["answer_question", "analyze", "hyde", "retrieve", "generate"]
+    assert names == ["answer_question", "analyze", "hyde", "retrieve", "generate", "verify"]
 
 
 async def test_pipeline_declines_out_of_scope_without_searching() -> None:

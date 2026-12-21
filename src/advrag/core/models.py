@@ -227,6 +227,8 @@ class Answer(_Mutable):
     text: str
     claims: list[Claim] = Field(default_factory=list)
     abstained: bool = False
+    missing: list[str] = Field(default_factory=list)
+    """What the answer still lacks, phrased as search queries (empty = complete)."""
     """True when the system declined to answer because the evidence was insufficient."""
     trace_id: str | None = None
 
