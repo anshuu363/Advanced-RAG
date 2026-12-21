@@ -5,7 +5,7 @@ paths:
   state_dir: .advrag
 
 llm:
-  provider: anthropic
+  provider: recorded           # recorded (free, known questions only) | anthropic (Phase 8)
   model: claude-haiku-5-5
   max_tokens: 2048
 

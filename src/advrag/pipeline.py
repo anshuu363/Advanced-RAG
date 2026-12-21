@@ -47,6 +47,7 @@ class RagPipeline:
         decompose: bool = False,
     ) -> None:
         self.retriever = retriever
+        self.llm = llm
         self.analyzer = QueryAnalyzer(llm)
         self.hyde = HydeGenerator(llm)
         self.generator = AnswerGenerator(llm)

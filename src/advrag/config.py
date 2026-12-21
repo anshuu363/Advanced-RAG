@@ -36,7 +36,9 @@ class PathsSettings(_Section):
 
 
 class LLMSettings(_Section):
-    provider: str = "anthropic"
+    provider: Literal["recorded", "anthropic"] = "recorded"
+    """"recorded" replays responses written ahead of time and costs nothing."""
+    recorded_file: Path = Path("data/eval/recorded_llm_responses.jsonl")
     model: str = "claude-haiku-5-5"
     max_tokens: int = Field(default=2048, gt=0)
 

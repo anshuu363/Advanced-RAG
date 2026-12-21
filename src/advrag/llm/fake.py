@@ -8,6 +8,7 @@ import math
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
+from advrag.core.errors import NoRecordedResponseError
 from advrag.core.models import stable_id
 from advrag.core.registry import LLM_CLIENTS
 from advrag.llm.types import LLMRequest, LLMResponse, TokenUsage
@@ -86,6 +87,6 @@ def replay(path: Path) -> Responder:
         for key in (content, stable_id(content)):
             if (request.tag, key) in recorded:
                 return recorded[(request.tag, key)]
-        raise KeyError(f"No recorded {request.tag!r} response for: {content[:80]!r}")
+        raise NoRecordedResponseError(f"No recorded {request.tag!r} response for: {content[:80]!r}")
 
     return respond

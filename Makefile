@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test check report
+.PHONY: install lint format typecheck test check report api ui
 
 install:
 	uv sync
@@ -21,3 +21,9 @@ check: lint typecheck test
 
 report:
 	uv run python scripts/build_report.py
+
+api:
+	uv run uvicorn advrag.api:app --port 8000
+
+ui:
+	uv run streamlit run ui/app.py

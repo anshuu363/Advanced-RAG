@@ -25,8 +25,8 @@ A retrieval-augmented generation system that goes beyond "embed, search, generat
 | 5 | Grounded generation with citations | ✅ |
 | 6 | Adaptive retrieval and self-correction (follow-up searches, claim verification) | ✅ |
 | 7 | Efficiency (caching, async, latency/cost tracking) | ✅ |
-| 8 | End-to-end evaluation and ablations | ⏳ |
-| 9 | API and UI | ⏳ |
+| 8 | End-to-end evaluation and ablations with the real LLM (last: needs paid API access) | ⏳ |
+| 9 | API (FastAPI) and UI (Streamlit) | ✅ |
 
 ## Architecture principles
 
@@ -63,12 +63,15 @@ src/advrag/
   generation/generator.py  cited answers; every quote is checked against its source
   generation/verifier.py  drops claims that their cited passages don't support
   pipeline.py             analysis -> retrieval -> cited answer -> verify, retry if incomplete
+  api.py                  HTTP API: /ask, /search, /health
+  llm/factory.py          picks the LLM from the config (Anthropic client goes here)
   llm/types.py            provider-neutral LLM request/response types
   llm/budgeted.py         budget-enforcing LLM wrapper
   llm/cached.py           disk cache: an identical request is never paid for twice
   llm/fake.py             deterministic LLM for tests; replay() serves recorded responses
   observability/cost.py   pricing, cost ledger, budget guard
   observability/tracing.py  span-based tracing
+ui/app.py                 Streamlit page (talks to the API only)
 configs/default.yaml      default experiment config
 data/eval/                labelled question sets (hand-written arXiv set, HotpotQA subset)
 results/                  evaluation outputs (retrieval.md is the comparison table)
@@ -95,6 +98,20 @@ uv run python scripts/evaluate_query_understanding.py  # -> results/query_unders
 uv run python scripts/evaluate_generation.py     # cited answers -> results/generation.md
 uv run python scripts/evaluate_efficiency.py     # reranker speed vs quality -> results/efficiency.md
 ```
+
+### Try it in the browser
+
+After building the index, start the two parts in separate terminals:
+
+```bash
+make api                # http://localhost:8000 (interactive docs at /docs)
+make ui                 # http://localhost:8501
+```
+
+![The page answering a question that needed two follow-up searches](docs/images/ui.png)
+
+The example questions show full answers. Until an LLM is connected, any other question shows the
+passages found for it.
 
 No paid LLM calls yet: LLM stages are evaluated with responses recorded offline in
 `data/eval/recorded_llm_responses.jsonl`. The Anthropic client is plugged in at the end.

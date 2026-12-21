@@ -21,6 +21,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import (
+    CondPageBreak,
     ListFlowable,
     ListItem,
     PageBreak,
@@ -185,6 +186,8 @@ def markdown_to_flowables(md: str, width: float) -> list[Flowable]:
         elif m := re.match(r"^(#{1,3})\s+(.*)", stripped):
             flush_paragraph()
             level = len(m.group(1))
+            # keepWithNext does not hold a heading to a list, so also ask for some room below it
+            flow.append(CondPageBreak((5 - level) * 1.5 * cm))
             flow.append(Paragraph(inline(m.group(2)), STYLES[f"h{level}"]))
         elif stripped.startswith("|"):
             flush_paragraph()
